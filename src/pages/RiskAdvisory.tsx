@@ -149,7 +149,7 @@ export const RiskAdvisory: React.FC = () => {
                       key={item._key ?? `${item.title}-${String(idx)}`}
                       className="px-[22px] py-[26px] border-l border-t border-brand-primary/15"
                     >
-                      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-primary mb-2.5">
+                      <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-brand-primary mb-2.5">
                         {item.title}
                       </p>
                       <p className="text-[15px] leading-[1.45] font-medium text-brand-dark">{item.description}</p>
@@ -171,7 +171,7 @@ export const RiskAdvisory: React.FC = () => {
                 {keyRisks.map((risk, idx) => (
                   <article key={risk._key ?? `${risk.title}-${String(idx)}`} className={CARD}>
                     <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-brand-primary bg-teal-50 px-2.5 py-1 rounded">
+                      <span className="text-[10px] font-medium uppercase tracking-widest text-brand-primary bg-teal-50 px-2.5 py-1 rounded">
                         Key risk
                       </span>
                       <span className="text-[10px] font-semibold text-brand-dark bg-gray-100 px-2.5 py-1 rounded">
@@ -188,7 +188,7 @@ export const RiskAdvisory: React.FC = () => {
                 {showFactSheet && factSheetUrl && (
                   <article className="bg-brand-faqBg border border-brand-primary rounded-2xl p-5 sm:p-7 flex flex-col shadow-sm hover:shadow-md transition-all duration-200">
                     <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-brand-primary bg-teal-50 px-2.5 py-1 rounded">
+                      <span className="text-[10px] font-medium uppercase tracking-widest text-brand-primary bg-teal-50 px-2.5 py-1 rounded">
                         Fact sheet
                       </span>
                       <span className="text-[10px] font-semibold text-brand-dark bg-gray-100 px-2.5 py-1 rounded">PDF</span>
@@ -246,8 +246,8 @@ export const RiskAdvisory: React.FC = () => {
                     <span className="w-12 h-12 rounded-full bg-brand-primary text-white flex items-center justify-center mb-4">
                       <DynamicIcon name={item.icon?.name ?? 'ShieldCheck'} size={20} aria-hidden="true" />
                     </span>
-                    <h4 className="text-base font-bold text-brand-dark mb-1.5">{item.title}</h4>
-                    <p className="text-sm leading-[1.55] text-gray-600">{item.description}</p>
+                    <h4 className="font-bold text-brand-dark mb-1.5">{item.title}</h4>
+                    <p className="text-[14px] leading-[1.55] text-gray-600">{item.description}</p>
                   </div>
                 ))}
               </div>

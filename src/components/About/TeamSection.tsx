@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { Plus, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { SanityImage } from '../UI/SanityImage';
 import type { TeamMember } from '../../types';
 
@@ -183,7 +183,7 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, isOpen, panelId, onTogg
           className="w-full h-full object-cover object-top transition-transform duration-[400ms] group-hover:scale-[1.03]"
         />
       </span>
-      <span className="p-3 md:p-4 flex flex-col gap-1 min-h-[84px] md:min-h-[76px] shrink-0 pr-12 md:pr-14">
+      <span className="p-3 md:p-4 flex flex-col gap-1 min-h-[84px] md:min-h-[76px] shrink-0">
         <span className="text-white font-bold text-[13px] md:text-[14px] leading-tight">{member.name}</span>
         <span className="text-[#9DD4C8] text-[11px] md:text-[12px] leading-[1.35]">{member.role}</span>
       </span>
@@ -209,14 +209,6 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, isOpen, panelId, onTogg
       }`}
     >
       {inner}
-      <span
-        aria-hidden="true"
-        className={`absolute right-2.5 bottom-3 md:right-3.5 md:bottom-[18px] w-[26px] h-[26px] md:w-[30px] md:h-[30px] rounded-full flex items-center justify-center transition-all duration-300 ${
-          isOpen ? 'rotate-45 bg-white text-brand-dark' : 'bg-brand-green text-brand-dark'
-        }`}
-      >
-        <Plus size={16} />
-      </span>
     </button>
   );
 };

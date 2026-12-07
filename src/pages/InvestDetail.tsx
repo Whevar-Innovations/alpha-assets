@@ -157,7 +157,7 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
               )}
 
               {/* Special Pension Calculator Callout for Pension & Retirement */}
-              {(currentId === 'pension-retirement' || currentId === 'pension-and-retirement-mandates') && (
+              {/* {(currentId === 'pension-retirement' || currentId === 'pension-and-retirement-mandates') && (
                 <div className="bg-brand-cardBg border border-brand-primary/30 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
                   <div className="space-y-2 max-w-md">
                     <span className="text-xs font-bold uppercase tracking-widest text-brand-primary block">
@@ -178,7 +178,7 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-              )}
+              )} */}
 
               {/* Service-specific call to action */}
               {hasServiceCta && cta && data.ctaHeading && (
