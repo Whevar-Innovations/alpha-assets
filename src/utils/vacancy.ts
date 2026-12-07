@@ -49,3 +49,27 @@ export function daysUntilClose(vacancy: JobVacancyItem, today: string = todayInK
   if (!close || !now) return null;
   return Math.round((close.getTime() - now.getTime()) / DAY_MS);
 }
+
+export interface ClosingLabel {
+  /** Human-readable text, e.g. "Closing today", "Closes tomorrow" or "Closes Dec 12". */
+  text: string;
+  /** True when the role closes today or tomorrow, so the UI can draw attention to it. */
+  urgent: boolean;
+}
+
+/**
+ * Friendly closing-date label: "Closing today", "Closes tomorrow", otherwise the date
+ * (with the year only when it is not the current year). `null` without a closing date.
+ */
+export function closingLabel(vacancy: JobVacancyItem, today: string = todayInKampala()): ClosingLabel | null {
+  const days = daysUntilClose(vacancy, today);
+  if (days === null) return null;
+  if (days <= 0) return { text: 'Closing today', urgent: true };
+  if (days === 1) return { text: 'Closes tomorrow', urgent: true };
+  const sameYear = vacancy.deadline?.slice(0, 4) === today.slice(0, 4);
+  const date = formatVacancyDate(
+    vacancy.deadline,
+    sameYear ? { month: 'short', day: 'numeric' } : { year: 'numeric', month: 'short', day: 'numeric' }
+  );
+  return date ? { text: `Closes ${date}`, urgent: false } : null;
+}

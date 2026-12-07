@@ -11,7 +11,7 @@ import { CAREERS_PAGE_QUERY, JOB_VACANCIES_QUERY, SITE_SETTINGS_QUERY } from '..
 import { careersDefaults } from '../sanity/defaults/careers';
 import { siteSettingsDefaults } from '../sanity/defaults/siteSettings';
 import { resolveImage } from '../sanity/lib/image';
-import { formatVacancyDate, isVacancyOpen, todayInKampala } from '../utils/vacancy';
+import { closingLabel, formatVacancyDate, isVacancyOpen, todayInKampala } from '../utils/vacancy';
 import type { CareersPageData, JobVacancyItem } from '../types';
 
 const NO_VACANCIES: JobVacancyItem[] = [];
@@ -161,7 +161,7 @@ export const Careers: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
               {filteredVacancies.map((vacancy) => {
                 const formattedDate = formatVacancyDate(vacancy.datePosted);
-                const formattedDeadline = formatVacancyDate(vacancy.deadline, { month: 'short', day: 'numeric' });
+                const closing = closingLabel(vacancy, today);
 
                 return (
                   <article
@@ -212,10 +212,14 @@ export const Careers: React.FC = () => {
 
                     {/* Card Footer with CTA */}
                     <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-                      {formattedDeadline ? (
-                        <span className="text-[11px] text-gray-400 font-light flex items-center gap-1">
-                          <Clock size={12} />
-                          Closes: {formattedDeadline}
+                      {closing ? (
+                        <span
+                          className={`text-[11px] flex items-center gap-1 ${
+                            closing.urgent ? 'text-[#b45309] font-semibold' : 'text-gray-400 font-light'
+                          }`}
+                        >
+                          <Clock size={12} aria-hidden="true" />
+                          {closing.text}
                         </span>
                       ) : (
                         <span className="text-[11px] text-brand-green font-medium">Open Position</span>

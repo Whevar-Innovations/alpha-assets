@@ -8,7 +8,7 @@ import bannerBg from '../assets/images/banner_bg.jpg';
 
 import { useSanityPage } from '../sanity/hooks/useSanityPage';
 import { JOB_VACANCY_DETAIL_QUERY, JOB_VACANCIES_QUERY } from '../sanity/lib/queries';
-import { formatVacancyDate, isVacancyOpen, todayInKampala } from '../utils/vacancy';
+import { closingLabel, formatVacancyDate, isVacancyOpen, todayInKampala } from '../utils/vacancy';
 import type { JobVacancyItem } from '../types';
 
 const NO_VACANCIES: JobVacancyItem[] = [];
@@ -57,6 +57,7 @@ export const CareerDetail: React.FC = () => {
     month: 'long',
     day: 'numeric',
   });
+  const closing = closingLabel(vacancy);
 
   const otherVacancies = allVacancies
     .filter((v) => isVacancyOpen(v) && v._id !== vacancy._id)
@@ -211,6 +212,9 @@ export const CareerDetail: React.FC = () => {
                   <div>
                     <span className="text-xs text-gray-400 block uppercase tracking-wider mb-1">Closing Date</span>
                     <span className="font-medium text-brand-primary">{formattedDeadline}</span>
+                    {closing?.urgent && (
+                      <span className="block text-xs font-semibold text-[#b45309] mt-0.5">{closing.text}</span>
+                    )}
                   </div>
                 )}
               </div>
