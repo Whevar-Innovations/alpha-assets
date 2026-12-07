@@ -1,4 +1,6 @@
-export const HOME_QUERY = `*[_type == "homePage" && _id == "homePage"][0]{
+const PARTNER_LOGO_PROJECTION = `name, logo{ image{ asset->{url, metadata} }, alt, url }, url, isVisible`;
+
+export const HOME_QUERY =`*[_type == "homePage" && _id == "homePage"][0]{
   pageVisible, seo, heroVisible,
   heroSlides[]{
     heading, highlightText, subtext,
@@ -18,8 +20,11 @@ export const HOME_QUERY = `*[_type == "homePage" && _id == "homePage"][0]{
   servicesVisible, servicesHeading, servicesSubtext,
   servicesList[@->isActive == true]->{ _id, title, slug, shortDescription, icon, order },
   howWeWorkVisible, howWeWorkSubtitle, howWeWorkHeading, howWeWorkItems[],
-  partnersVisible, partnersSubtitle, partnersHeading, partnersSubtext,
-  partnerLogos[]{ name, logo{ image{ asset->{url, metadata} }, alt, url }, url, isVisible },
+  partnersVisible,
+  regulatorsGroup{ heading, description, logos[]{ ${PARTNER_LOGO_PROJECTION} } },
+  partnersGroup{ heading, description, logos[]{ ${PARTNER_LOGO_PROJECTION} } },
+  clientsVisible, clientsHeading,
+  clientLogos[]{ ${PARTNER_LOGO_PROJECTION} },
   faqVisible, faqHeading, faqSubtext, faqItems[],
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
@@ -61,12 +66,14 @@ export const NEWS_QUERY = `*[_type == "newsPage" && _id == "newsPage"][0]{
 export const CONTACT_QUERY = `*[_type == "contactPage" && _id == "contactPage"][0]{
   pageVisible, seo, heroVisible, hero{ heading, backgroundImage{ image{ asset->{url, metadata} }, alt, url }, ctaButton{ label, linkType, url, variant, isVisible } },
   contactVisible, contactHeading, contactSubtext,
-  formVisible, formHeading, formSuccessHeading, formSuccessMessage,
+  formVisible, formHeading, defaultPhoneCountry, formSuccessHeading, formSuccessMessage,
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 
 export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
   navItems[] | order(order asc),
+  accountButton{ label, linkType, url, variant, isVisible },
+  socialHeading, newsletterVisible,
   footerContent[]{
     title,
     links[]{
@@ -94,6 +101,7 @@ export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSet
 export const SERVICE_DETAIL_QUERY = `*[_type == "service" && slug.current == $slug && isActive == true][0]{
   title, slug, category, description,
   detailImage, featuresVisible, bulletsTitle, bullets, factsheetVisible, factsheet{ asset->{url, originalFilename} },
+  ctaHeading, ctaButton{ label, linkType, url, variant, isVisible },
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 
@@ -133,17 +141,32 @@ export const CAREERS_PAGE_QUERY = `*[_type == "careersPage" && _id == "careersPa
   pageVisible, seo,
   heroVisible, hero{ heading, backgroundImage{ image{ asset->{url, metadata} }, alt, url }, ctaButton{ label, linkType, url, variant, isVisible } },
   introHeading, introDescription, noVacanciesTitle, noVacanciesMessage,
+  cvEmail, cvButtonLabel, linkedinButtonLabel, linkedinUrl,
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 
-export const JOB_VACANCIES_QUERY = `*[_type == "jobVacancy" && status == "Open"] | order(datePosted desc, order asc){
+/** `$today` is a `YYYY-MM-DD` date in Kampala time. The closing day is inclusive. */
+export const JOB_VACANCIES_QUERY = `*[_type == "jobVacancy" && status == "Open" && (!defined(deadline) || deadline >= $today)] | order(datePosted desc, order asc){
   _id, title, slug, department, location, employmentType, datePosted, deadline, summary,
   applicationType, applicationEmail, applicationUrl, status, order
 }`;
 
-export const JOB_VACANCY_DETAIL_QUERY = `*[_type == "jobVacancy" && slug.current == $slug && status == "Open"][0]{
+export const JOB_VACANCY_DETAIL_QUERY = `*[_type == "jobVacancy" && slug.current == $slug && status == "Open" && (!defined(deadline) || deadline >= $today)][0]{
   _id, title, slug, department, location, employmentType, datePosted, deadline, summary, description,
   applicationType, applicationEmail, applicationUrl, showApplyButton, status, seo
+}`;
+
+export const RISK_ADVISORY_QUERY = `*[_type == "riskAdvisoryPage" && _id == "riskAdvisoryPage"][0]{
+  pageVisible, seo,
+  heroVisible, hero{ heading, backgroundImage{ image{ asset->{url, metadata} }, alt, url }, ctaButton{ label, linkType, url, variant, isVisible } },
+  introEyebrow, introHeading, introLead, introNote,
+  glanceVisible, glanceEyebrow, glanceHeading, glanceItems[]{ _key, title, description, isVisible },
+  keyRisksVisible, keyRisksEyebrow, keyRisksHeading, keyRisks[]{ _key, title, description, isVisible },
+  factSheetVisible, factSheetTitle, factSheetDescription, factSheetDate, factSheetFile{ asset->{url, originalFilename} },
+  manageVisible, manageEyebrow, manageHeading, manageItems[]{ _key, title, description, icon, isVisible }, manageCaveat,
+  stepsVisible, stepsEyebrow, stepsHeading, steps[]{ _key, title, description, isVisible },
+  importantVisible, importantHeading, importantInfo,
+  footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 
 export const PENSION_CALCULATOR_QUERY = `*[_type == "pensionCalculatorPage" && _id in ["pensionCalculatorPage", "drafts.pensionCalculatorPage"]] | order(_updatedAt desc)[0]{
@@ -168,5 +191,6 @@ export const PAGE_VISIBILITY_QUERY = `{
   "news": *[_type == "newsPage" && _id == "newsPage"][0].pageVisible,
   "contact": *[_type == "contactPage" && _id == "contactPage"][0].pageVisible,
   "careers": *[_type == "careersPage" && _id == "careersPage"][0].pageVisible,
+  "riskAdvisory": *[_type == "riskAdvisoryPage" && _id == "riskAdvisoryPage"][0].pageVisible,
   "calculator": *[_type == "pensionCalculatorPage" && _id in ["pensionCalculatorPage", "drafts.pensionCalculatorPage"]] | order(_updatedAt desc)[0].pageVisible
 }`;

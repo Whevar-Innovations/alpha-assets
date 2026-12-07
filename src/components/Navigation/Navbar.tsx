@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import logoPrimary from '../../assets/logos/primary.png';
+import { AccountButton } from './AccountButton';
 
 import { useSanityPage } from '../../sanity/hooks/useSanityPage';
 import { usePageVisibility } from '../../sanity/hooks/usePageVisibility';
@@ -20,6 +21,8 @@ export const Navbar: React.FC = () => {
     (item) => item.isVisible !== false && !isPathHidden(item.path)
   );
   const logoUrl = resolveImage(data.primaryLogo, logoPrimary);
+  // Unset in the CMS comes back as null, so fall back to the default; hide it with the "Show Button" toggle.
+  const accountButton = data.accountButton ?? siteSettingsDefaults.accountButton;
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm print:hidden">
@@ -61,6 +64,7 @@ export const Navbar: React.FC = () => {
                 </NavLink>
               )
             ))}
+            <AccountButton button={accountButton} placement="desktop" />
           </nav>
 
           {/* Mobile menu button */}
@@ -111,6 +115,11 @@ export const Navbar: React.FC = () => {
               </NavLink>
             )
           ))}
+          <AccountButton
+            button={accountButton}
+            placement="mobile"
+            onNavigate={() => { setIsOpen(false); }}
+          />
           {/* <a
             href="/studio"
             onClick={() => { setIsOpen(false); }}

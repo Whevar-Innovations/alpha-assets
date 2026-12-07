@@ -9,7 +9,8 @@ export const service = defineType({
     { name: 'settings', title: 'Settings', default: true },
     { name: 'card', title: 'Card Display' },
     { name: 'detail', title: 'Detail Page' },
-    { name: 'footerCta', title: 'Footer CTA' },
+    { name: 'cta', title: 'Call to Action' },
+    { name: 'footerCta', title: 'Footer CTA (fallback)' },
   ],
   fields: [
     { name: 'isActive', type: 'boolean', title: 'Is Active?', description: 'Turn off to hide from the website.', initialValue: true, group: 'settings' },
@@ -45,6 +46,22 @@ export const service = defineType({
     },
     { name: 'factsheetVisible', type: 'boolean', title: 'Show Factsheet Section', description: 'Toggle to show or hide the factsheet download card on the service page.', initialValue: true, group: 'detail' },
     { name: 'factsheet', type: 'file', title: 'Factsheet PDF', group: 'detail' },
+
+    // Service call to action (shown at the end of the article)
+    {
+      name: 'ctaHeading',
+      type: 'string',
+      title: 'Call to Action Heading',
+      description: 'e.g. "Ready to open a Separately Managed Account?". Leave blank to fall back to the Footer CTA below.',
+      group: 'cta',
+    },
+    {
+      name: 'ctaButton',
+      type: 'ctaButton',
+      title: 'Call to Action Button',
+      description: 'e.g. "Visit the Client Portal" linking to https://invest.alphaeastafrica.com/',
+      group: 'cta',
+    },
 
     // Footer CTA Override
     { name: 'footerCtaVisible', type: 'boolean', title: 'Show Footer CTA', initialValue: true, group: 'footerCta' },

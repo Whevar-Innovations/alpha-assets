@@ -33,6 +33,28 @@ export const contactPage = defineType({
     // Form Config
     { name: 'formVisible', type: 'boolean', title: 'Show Contact Form', initialValue: true, group: 'form' },
     { name: 'formHeading', type: 'text', title: 'Form Heading', rows: 2, group: 'form' },
+    {
+      name: 'defaultPhoneCountry',
+      type: 'string',
+      title: 'Default Phone Country',
+      description:
+        "Country pre-selected in the phone field when the visitor's country can't be detected from their browser. Visitors can always change it.",
+      group: 'form',
+      initialValue: 'UG',
+      options: {
+        list: [
+          { title: 'Uganda (+256)', value: 'UG' },
+          { title: 'Kenya (+254)', value: 'KE' },
+          { title: 'Tanzania (+255)', value: 'TZ' },
+          { title: 'Rwanda (+250)', value: 'RW' },
+          { title: 'Burundi (+257)', value: 'BI' },
+          { title: 'South Sudan (+211)', value: 'SS' },
+          { title: 'DR Congo (+243)', value: 'CD' },
+          { title: 'United Kingdom (+44)', value: 'GB' },
+          { title: 'United States (+1)', value: 'US' },
+        ],
+      },
+    },
     { name: 'formSuccessHeading', type: 'string', title: 'Success Heading', group: 'form' },
     { name: 'formSuccessMessage', type: 'text', title: 'Success Message', rows: 2, group: 'form' },
 

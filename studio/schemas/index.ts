@@ -13,6 +13,8 @@ import { policyPage } from './documents/policyPage'
 import { jobVacancy } from './documents/jobVacancy'
 import { careersPage } from './documents/careersPage'
 import { pensionCalculatorPage } from './documents/pensionCalculatorPage'
+import { riskAdvisoryPage } from './documents/riskAdvisoryPage'
+import { riskPoint } from './objects/riskPoint'
 
 import { iconPicker } from './objects/iconPicker'
 import { seo } from './objects/seo'
@@ -25,6 +27,7 @@ import { faqItem } from './objects/faqItem'
 import { featureItem } from './objects/featureItem'
 import { coreValueItem } from './objects/coreValueItem'
 import { partnerLogo } from './objects/partnerLogo'
+import { logoGroup } from './objects/logoGroup'
 import { socialLink } from './objects/socialLink'
 import { navItem } from './objects/navItem'
 import { contactInfo } from './objects/contactInfo'
@@ -46,6 +49,8 @@ export const schemaTypes = [
   featureItem,
   coreValueItem,
   partnerLogo,
+  logoGroup,
+  riskPoint,
   socialLink,
   navItem,
   contactInfo,
@@ -70,4 +75,5 @@ export const schemaTypes = [
   jobVacancy,
   careersPage,
   pensionCalculatorPage,
+  riskAdvisoryPage,
 ]

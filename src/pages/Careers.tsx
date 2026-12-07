@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Briefcase, MapPin, Clock, Calendar, ArrowRight, Mail } from 'lucide-react';
+import { Briefcase, MapPin, Clock, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '../components/UI/Button';
 import { FooterCTA } from '../components/UI/FooterCTA';
 import { SEO } from '../components/SEO';
 import bannerBg from '../assets/images/banner_bg.jpg';
 
 import { useSanityPage } from '../sanity/hooks/useSanityPage';
-import { CAREERS_PAGE_QUERY, JOB_VACANCIES_QUERY } from '../sanity/lib/queries';
-import { careersDefaults, fallbackJobVacancies } from '../sanity/defaults/careers';
+import { CAREERS_PAGE_QUERY, JOB_VACANCIES_QUERY, SITE_SETTINGS_QUERY } from '../sanity/lib/queries';
+import { careersDefaults } from '../sanity/defaults/careers';
+import { siteSettingsDefaults } from '../sanity/defaults/siteSettings';
 import { resolveImage } from '../sanity/lib/image';
+import { closingLabel, formatVacancyDate, isVacancyOpen, todayInKampala } from '../utils/vacancy';
 import type { CareersPageData, JobVacancyItem } from '../types';
+
+const NO_VACANCIES: JobVacancyItem[] = [];
 
 export const Careers: React.FC = () => {
   const navigate = useNavigate();
@@ -18,10 +22,14 @@ export const Careers: React.FC = () => {
     CAREERS_PAGE_QUERY,
     careersDefaults
   );
+  const { data: siteSettings } = useSanityPage(SITE_SETTINGS_QUERY, siteSettingsDefaults);
 
+  // Passing today's date as a query param also keeps the CDN cache from serving expired jobs.
+  const [today] = useState<string>(() => todayInKampala());
   const { data: vacanciesData, isLoading: isVacanciesLoading } = useSanityPage<JobVacancyItem[]>(
     JOB_VACANCIES_QUERY,
-    fallbackJobVacancies
+    NO_VACANCIES,
+    { today }
   );
 
   const [selectedDepartment, setSelectedDepartment] = useState<string>('All');
@@ -38,8 +46,14 @@ export const Careers: React.FC = () => {
   const heroVisible = pageData.heroVisible ?? true;
   const bgImgUrl = resolveImage(hero?.backgroundImage, bannerBg);
 
-  const vacancies = vacanciesData.length > 0 ? vacanciesData : fallbackJobVacancies;
-  const openVacancies = vacancies.filter((v) => v.status === 'Open');
+  // Re-check expiry on the client as well, in case the tab stayed open past a closing date.
+  const openVacancies = vacanciesData.filter((v) => isVacancyOpen(v));
+
+  const cvEmail = pageData.cvEmail ?? careersDefaults.cvEmail ?? 'careers@alphaeastafrica.com';
+  const linkedinFromSettings = siteSettings.socialLinks?.find(
+    (s) => s.platform === 'LinkedIn' && s.isVisible !== false
+  )?.url;
+  const linkedinUrl = pageData.linkedinUrl ?? linkedinFromSettings;
 
   // Extract distinct departments for filtering
   const departments = ['All', ...Array.from(new Set(openVacancies.map((v) => v.department).filter(Boolean))) as string[]];
@@ -137,16 +151,17 @@ export const Careers: React.FC = () => {
           )}
 
           {/* Job Listings Grid / List */}
-          {filteredVacancies.length > 0 ? (
+          {isVacanciesLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto animate-pulse" aria-hidden="true">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-72 bg-gray-100 rounded-2xl border border-gray-200" />
+              ))}
+            </div>
+          ) : filteredVacancies.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
               {filteredVacancies.map((vacancy) => {
-                const formattedDate = vacancy.datePosted
-                  ? new Date(vacancy.datePosted).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })
-                  : null;
+                const formattedDate = formatVacancyDate(vacancy.datePosted);
+                const closing = closingLabel(vacancy, today);
 
                 return (
                   <article
@@ -197,10 +212,14 @@ export const Careers: React.FC = () => {
 
                     {/* Card Footer with CTA */}
                     <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-                      {vacancy.deadline ? (
-                        <span className="text-[11px] text-gray-400 font-light flex items-center gap-1">
-                          <Clock size={12} />
-                          Closes: {new Date(vacancy.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      {closing ? (
+                        <span
+                          className={`text-[11px] flex items-center gap-1 ${
+                            closing.urgent ? 'text-[#b45309] font-semibold' : 'text-gray-400 font-light'
+                          }`}
+                        >
+                          <Clock size={12} aria-hidden="true" />
+                          {closing.text}
                         </span>
                       ) : (
                         <span className="text-[11px] text-brand-green font-medium">Open Position</span>
@@ -226,23 +245,37 @@ export const Careers: React.FC = () => {
             </div>
           ) : (
             /* Clean On-Brand Empty State */
-            <div className="max-w-xl mx-auto text-center py-16 px-6 bg-brand-cardBg rounded-3xl border border-teal-100">
-              <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-5 shadow-sm text-brand-primary">
-                <Briefcase size={28} />
+            <div className="max-w-[44rem] mx-auto text-center bg-white border border-dashed border-[#cbd5d1] rounded-[1.25rem] md:rounded-3xl px-[22px] py-10 md:px-12 md:py-14 flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full bg-brand-faqBg text-brand-primary flex items-center justify-center mb-5">
+                <Briefcase size={28} aria-hidden="true" />
               </div>
-              <h3 className="text-2xl font-light text-brand-dark mb-3">
+              <h3 className="text-[22px] md:text-[26px] leading-tight font-bold text-brand-dark mb-3 [text-wrap:balance]">
                 {pageData.noVacanciesTitle ?? careersDefaults.noVacanciesTitle}
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-light mb-6">
+              <p className="text-base leading-[1.65] text-[#4b5563] font-light max-w-[34rem] [text-wrap:pretty]">
                 {pageData.noVacanciesMessage ?? careersDefaults.noVacanciesMessage}
               </p>
-              <a
-                href="mailto:careers@alphaeastafrica.com"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-primary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-opacity-95 transition-all shadow-sm"
-              >
-                <Mail size={16} />
-                Send Spontaneous Application
-              </a>
+              <div className="flex flex-col items-center gap-[18px] mt-7 w-full sm:w-auto">
+                <a
+                  href={`mailto:${cvEmail}`}
+                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-full px-[30px] py-[15px] bg-brand-green text-brand-primary text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-200 hover:bg-[#c4ebac]"
+                >
+                  {pageData.cvButtonLabel ?? careersDefaults.cvButtonLabel}
+                </a>
+                {linkedinUrl && (
+                  <a
+                    href={linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-brand-primary hover:text-brand-dark hover:underline underline-offset-[3px]"
+                  >
+                    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 0h-14c-2.8 0-5 2.2-5 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5v-14c0-2.8-2.2-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.3c-.9 0-1.7-.8-1.7-1.7s.8-1.7 1.7-1.7 1.7.8 1.7 1.7-.8 1.7-1.7 1.7zm13.5 12.3h-3v-5.6c0-3.4-4-3.1-4 0v5.6h-3v-11h3v1.8c1.4-2.6 7-2.8 7 2.5v6.7z" />
+                    </svg>
+                    {pageData.linkedinButtonLabel ?? careersDefaults.linkedinButtonLabel}
+                  </a>
+                )}
+              </div>
             </div>
           )}
         </div>

@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import bannerBg from '../assets/images/banner_bg.jpg';
-import { Phone, Mail, MapPin, Clock, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, CheckCircle, Loader2, AlertCircle, ChevronDown } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Button } from '../components/UI/Button';
 import { FooterCTA } from '../components/UI/FooterCTA';
+import { PhoneInput } from '../components/UI/PhoneInput';
+import { DEFAULT_COUNTRY_ISO, findCountry } from '../data/countries';
+import { countryOrDefault, detectCountryIso, formatInternationalPhone } from '../utils/phone';
 
 import { useSanityPage } from '../sanity/hooks/useSanityPage';
 import { CONTACT_QUERY, SITE_SETTINGS_QUERY } from '../sanity/lib/queries';
@@ -13,6 +16,11 @@ import { siteSettingsDefaults } from '../sanity/defaults/siteSettings';
 import { resolveImage } from '../sanity/lib/image';
 
 import { submitFormData } from '../utils/formSubmission';
+
+const FIELD_CLASS =
+  'w-full h-[50px] px-4 py-0 bg-white border-[1.5px] border-[#5f7f79] rounded-lg text-[16px] leading-6 font-normal text-brand-dark placeholder:text-[#66706e] placeholder:font-light transition-[border-color,box-shadow] duration-150 hover:border-brand-primary focus:outline-none focus:border-brand-primary focus:shadow-[0_0_0_4px_rgba(176,222,150,0.75)] [&:user-invalid]:border-[#b42318] [&:user-invalid]:shadow-[0_0_0_3px_rgba(180,35,24,0.15)] disabled:opacity-60 disabled:cursor-not-allowed';
+
+const LABEL_CLASS = 'block text-xs font-bold uppercase tracking-[0.08em] text-brand-dark';
 
 const SERVICE_LABELS: Record<string, string> = {
   'general': 'General Enquiry',
@@ -38,9 +46,13 @@ export const Contact: React.FC = () => {
     _honey: '',
   });
 
+  const [phoneCountryIso, setPhoneCountryIso] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  const configuredIso = findCountry(pageData.defaultPhoneCountry)?.iso ?? DEFAULT_COUNTRY_ISO;
+  const phoneCountry = countryOrDefault(phoneCountryIso ?? detectCountryIso(configuredIso), configuredIso);
 
   if (isPageLoading || isSettingsLoading) {
     return <ContactSkeleton />;
@@ -62,7 +74,7 @@ export const Contact: React.FC = () => {
 
     const targetEmail = siteSettings.contactInfo?.email ?? 'invest@alphaeastafrica.com';
     const selectedServiceName = SERVICE_LABELS[formData.service] ?? formData.service;
-    const phoneValue = formData.phone.trim().length > 0 ? formData.phone.trim() : 'Not provided';
+    const phoneValue = formatInternationalPhone(phoneCountry, formData.phone) || 'Not provided';
 
     const result = await submitFormData(targetEmail, {
       name: formData.name.trim(),
@@ -161,6 +173,7 @@ export const Contact: React.FC = () => {
             {contactVisible && (
               <div className="lg:col-span-5 space-y-10">
                 
+                {(Boolean(pageData.contactHeading) || Boolean(pageData.contactSubtext)) && (
                 <div className="space-y-6">
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark leading-tight whitespace-pre-line">
                     {pageData.contactHeading}
@@ -169,6 +182,7 @@ export const Contact: React.FC = () => {
                     {pageData.contactSubtext}
                   </p>
                 </div>
+                )}
 
                 {/* Contacts info list */}
                 <div className="space-y-6">
@@ -259,7 +273,7 @@ export const Contact: React.FC = () => {
             {/* Right Column: Interactive Form Card */}
             {formVisible && (
               <div className="lg:col-span-7">
-                <div className="bg-white border border-gray-150 rounded-lg p-8 sm:p-10 shadow-sm">
+                <div className="bg-[#eaf3ec] rounded-[1.25rem] px-[18px] py-[26px] sm:p-10">
                   
                   {submitted ? (
                     <div className="text-center py-12 space-y-6 animate-fadeIn">
@@ -293,7 +307,7 @@ export const Contact: React.FC = () => {
                     >
                       <div className="space-y-2">
                         <h3 className="text-xl font-bold text-brand-dark">{pageData.formHeading}</h3>
-                        <p className="text-xs text-brand-gray font-medium">Fields marked with * are required.</p>
+                        <p className="text-[13px] font-medium text-[#3d4f4b]">Fields marked with <span className="text-brand-primary font-extrabold">*</span> are required.</p>
                       </div>
 
                       {/* Honeypot Bot Trap (Invisible to humans) */}
@@ -324,8 +338,8 @@ export const Contact: React.FC = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-brand-dark">
-                            Full Name *
+                          <label htmlFor="name" className={LABEL_CLASS}>
+                            Full Name<span className="text-brand-primary font-extrabold ml-0.5" aria-hidden="true">*</span>
                           </label>
                           <input
                             type="text"
@@ -335,14 +349,14 @@ export const Contact: React.FC = () => {
                             disabled={isSubmitting}
                             value={formData.name}
                             onChange={handleChange}
-                            className="w-full px-4 py-2.5 text-sm bg-white border border-gray-250 rounded focus:outline-none focus:ring-1 focus:ring-brand-primary text-brand-dark placeholder-gray-400 disabled:opacity-60 disabled:cursor-not-allowed"
+                            className={FIELD_CLASS}
                             placeholder="e.g. John Doe"
                           />
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-brand-dark">
-                            Email Address *
+                          <label htmlFor="email" className={LABEL_CLASS}>
+                            Email Address<span className="text-brand-primary font-extrabold ml-0.5" aria-hidden="true">*</span>
                           </label>
                           <input
                             type="email"
@@ -352,7 +366,7 @@ export const Contact: React.FC = () => {
                             disabled={isSubmitting}
                             value={formData.email}
                             onChange={handleChange}
-                            className="w-full px-4 py-2.5 text-sm bg-white border border-gray-250 rounded focus:outline-none focus:ring-1 focus:ring-brand-primary text-brand-dark placeholder-gray-400 disabled:opacity-60 disabled:cursor-not-allowed"
+                            className={FIELD_CLASS}
                             placeholder="e.g. john@example.com"
                           />
                         </div>
@@ -360,32 +374,41 @@ export const Contact: React.FC = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-brand-dark">
+                          <label htmlFor="phone" className={LABEL_CLASS}>
                             Phone Number
                           </label>
-                          <input
-                            type="tel"
+                          <PhoneInput
                             id="phone"
                             name="phone"
-                            disabled={isSubmitting}
+                            country={phoneCountry}
+                            onCountryChange={(c) => {
+                              setPhoneCountryIso(c.iso);
+                            }}
                             value={formData.phone}
-                            onChange={handleChange}
-                            className="w-full px-4 py-2.5 text-sm bg-white border border-gray-250 rounded focus:outline-none focus:ring-1 focus:ring-brand-primary text-brand-dark placeholder-gray-400 disabled:opacity-60 disabled:cursor-not-allowed"
-                            placeholder="e.g. +256 700 000 000"
+                            onValueChange={(phone) => {
+                              setFormData((prev) => ({ ...prev, phone }));
+                            }}
+                            disabled={isSubmitting}
+                            fieldClassName={FIELD_CLASS}
+                            describedBy="phone-help"
                           />
+                          <p id="phone-help" className="mt-1.5 text-[13px] leading-snug text-[#4b5a58]">
+                            Choose your country, then enter your number without the leading 0.
+                          </p>
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-brand-dark">
+                          <label htmlFor="service" className={LABEL_CLASS}>
                             Investment Service of Interest
                           </label>
+                          <div className="relative">
                           <select
                             id="service"
                             name="service"
                             disabled={isSubmitting}
                             value={formData.service}
                             onChange={handleChange}
-                            className="w-full px-4 py-2.5 text-sm bg-white border border-gray-250 rounded focus:outline-none focus:ring-1 focus:ring-brand-primary text-brand-dark disabled:opacity-60 disabled:cursor-not-allowed"
+                            className={`${FIELD_CLASS} appearance-none pr-11 cursor-pointer`}
                           >
                             <option value="general">General Enquiry</option>
                             <option value="separately-managed-accounts">Separately Managed Accounts</option>
@@ -395,12 +418,14 @@ export const Contact: React.FC = () => {
                             <option value="unit-trusts">Unit Trusts</option>
                             <option value="pension-retirement">Pension & Retirement Mandates</option>
                           </select>
+                          <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-primary pointer-events-none" aria-hidden="true" />
+                          </div>
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-brand-dark">
-                          Message *
+                        <label htmlFor="message" className={LABEL_CLASS}>
+                          Message<span className="text-brand-primary font-extrabold ml-0.5" aria-hidden="true">*</span>
                         </label>
                         <textarea
                           id="message"
@@ -410,7 +435,7 @@ export const Contact: React.FC = () => {
                           disabled={isSubmitting}
                           value={formData.message}
                           onChange={handleChange}
-                          className="w-full px-4 py-2.5 text-sm bg-white border border-gray-250 rounded focus:outline-none focus:ring-1 focus:ring-brand-primary text-brand-dark placeholder-gray-400 disabled:opacity-60 disabled:cursor-not-allowed"
+                          className={`${FIELD_CLASS} !h-auto min-h-[140px] !py-3.5 !leading-normal resize-y`}
                           placeholder="Write your message here..."
                         />
                       </div>

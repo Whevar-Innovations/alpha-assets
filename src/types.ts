@@ -6,7 +6,7 @@ export interface SanityImage {
 }
 
 /** Singleton pages whose `pageVisible` flag controls menu visibility. */
-export type PageKey = 'home' | 'about' | 'invest' | 'news' | 'contact' | 'careers' | 'calculator';
+export type PageKey = 'home' | 'about' | 'invest' | 'news' | 'contact' | 'careers' | 'calculator' | 'riskAdvisory';
 
 /** `null` means the field or document is missing in Sanity (treated as visible). */
 export type PageVisibilityData = Partial<Record<PageKey, boolean | null>>;
@@ -61,6 +61,8 @@ export interface ServiceItem extends FooterCTAData {
   bullets?: { _type: 'serviceFeatureItem'; _key?: string; text: string; isVisible?: boolean }[];
   factsheetVisible?: boolean;
   factsheet?: { asset?: { url?: string; originalFilename?: string } };
+  ctaHeading?: string;
+  ctaButton?: CTAButton;
   order?: number;
   isActive?: boolean;
 }
@@ -70,7 +72,7 @@ export interface TeamMember {
   name: string;
   role: string;
   category: 'leadership' | 'board';
-  bio: string;
+  bio?: string;
   photo?: SanityImage;
   order?: number;
 }
@@ -105,6 +107,12 @@ export interface PartnerLogoItem {
   isVisible?: boolean;
 }
 
+export interface LogoGroupData {
+  heading?: string;
+  description?: string;
+  logos?: PartnerLogoItem[];
+}
+
 export interface FooterCTAData {
   footerCtaVisible?: boolean;
   footerCtaText?: string;
@@ -129,6 +137,11 @@ export interface HomePageData extends FooterCTAData {
   howWeWorkHeading?: string;
   howWeWorkItems?: { title: string; description: string; icon?: { name?: string }; isVisible?: boolean }[];
   partnersVisible?: boolean;
+  regulatorsGroup?: LogoGroupData;
+  partnersGroup?: LogoGroupData;
+  clientsVisible?: boolean;
+  clientsHeading?: string;
+  clientLogos?: PartnerLogoItem[];
   partnersSubtitle?: string;
   partnersHeading?: string;
   partnersSubtext?: string;
@@ -212,6 +225,8 @@ export interface ContactPageData extends FooterCTAData {
   contactSubtext?: string;
   formVisible?: boolean;
   formHeading?: string;
+  /** ISO 3166-1 alpha-2 code used when the visitor's country can't be detected. */
+  defaultPhoneCountry?: string;
   formSuccessHeading?: string;
   formSuccessMessage?: string;
 }
@@ -242,6 +257,9 @@ export interface SiteSettingsData extends FooterCTAData {
   navItems?: { label: string; path: string; isDisabled: boolean; order?: number; isVisible?: boolean }[];
   primaryLogo?: SanityImage;
   whiteLogo?: SanityImage;
+  accountButton?: CTAButton;
+  socialHeading?: string;
+  newsletterVisible?: boolean;
   socialLinks?: SocialLink[];
   contactInfo?: { address?: string; phone?: string; email?: string; officeHours?: string };
   regulatoryText?: string;
@@ -286,6 +304,10 @@ export interface CareersPageData extends FooterCTAData {
   introDescription?: string;
   noVacanciesTitle?: string;
   noVacanciesMessage?: string;
+  cvEmail?: string;
+  cvButtonLabel?: string;
+  linkedinButtonLabel?: string;
+  linkedinUrl?: string;
 }
 
 export interface PensionAdvantageItem {
@@ -302,6 +324,49 @@ export interface PensionFAQItem {
   question: string;
   answer: string;
   isVisible?: boolean;
+}
+
+export interface RiskPointItem {
+  _key?: string;
+  title: string;
+  description?: string;
+  isVisible?: boolean;
+}
+
+export interface RiskAdvisoryPageData extends FooterCTAData {
+  seo?: SEOData;
+  pageVisible?: boolean;
+  heroVisible?: boolean;
+  hero?: PageHeaderData;
+  introEyebrow?: string;
+  introHeading?: string;
+  introLead?: string;
+  introNote?: string;
+  glanceVisible?: boolean;
+  glanceEyebrow?: string;
+  glanceHeading?: string;
+  glanceItems?: RiskPointItem[];
+  keyRisksVisible?: boolean;
+  keyRisksEyebrow?: string;
+  keyRisksHeading?: string;
+  keyRisks?: RiskPointItem[];
+  factSheetVisible?: boolean;
+  factSheetTitle?: string;
+  factSheetDescription?: string;
+  factSheetDate?: string;
+  factSheetFile?: { asset?: { url?: string; originalFilename?: string } };
+  manageVisible?: boolean;
+  manageEyebrow?: string;
+  manageHeading?: string;
+  manageItems?: { _key?: string; title: string; description: string; icon?: { name?: string }; isVisible?: boolean }[];
+  manageCaveat?: string;
+  stepsVisible?: boolean;
+  stepsEyebrow?: string;
+  stepsHeading?: string;
+  steps?: RiskPointItem[];
+  importantVisible?: boolean;
+  importantHeading?: string;
+  importantInfo?: unknown[];
 }
 
 export interface PensionCalculatorPageData extends FooterCTAData {

@@ -2,6 +2,8 @@ import React from 'react';
 
 import { useParams, Link } from 'react-router-dom';
 import { FooterCTA } from '../components/UI/FooterCTA';
+import { FactSheetCard } from '../components/UI/FactSheetCard';
+import { ServiceCtaCard } from '../components/UI/ServiceCtaCard';
 import { SEO } from '../components/SEO';
 import { PortableText } from '../components/UI/PortableText';
 import investTablet from '../assets/images/invest_tablet.jpg';
@@ -43,27 +45,14 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
     return <InvestDetailSkeleton allServices={allServices} currentId={currentId} />;
   }
 
-  const handleDownload = (url: string, fileName: string) => {
-    if (url) {
-      window.open(url, '_blank');
-    } else {
-      alert(`Mock Downloading: ${fileName}`);
-    }
-  };
-
-  const handleView = (url: string, fileName: string) => {
-    if (url) {
-      window.open(url, '_blank');
-    } else {
-      alert(`Mock Opening PDF Preview: ${fileName}`);
-    }
-  };
-
   const imageUrl = resolveImage(data.detailImage, investTablet);
   const factsheetUrl = data.factsheet?.asset?.url;
   const factsheetName = data.factsheet?.asset?.originalFilename ?? 'Factsheet.pdf';
   const seoDescription = getPlainText(data.description) || data.shortDescription;
   const bulletsList = (data.featuresVisible ?? true) && Array.isArray(data.bullets) ? data.bullets : [];
+  const showFactsheet = (data.factsheetVisible ?? true) && Boolean(factsheetUrl);
+  const cta = data.ctaButton;
+  const hasServiceCta = Boolean(data.ctaHeading?.trim()) && Boolean(cta?.isVisible) && Boolean(cta?.label) && Boolean(cta?.url);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -93,18 +82,19 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             
             {/* Left Sidebar Navigation */}
-            <aside className="lg:col-span-4 space-y-6 order-2 lg:order-1 lg:sticky lg:top-28 lg:self-start">
+            <aside className="lg:col-span-4 space-y-6 order-2 lg:order-1 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
               <div className="bg-white border border-brand-primary rounded-[1.5rem] p-6 sm:p-8">
                 <h3 className="text-3xl font-light text-brand-primary mb-6">
                   Our Services
                 </h3>
-                <nav className="flex flex-col">
+                <nav className="flex flex-col" aria-label="Our services">
                   {allServices.map((item: { _id: string; title: string; slug?: { current: string } }) => {
                     const isActive = currentId === item.slug?.current;
                     return (
                       <div key={item._id} className="border-b border-brand-dark">
                         <Link
                           to={`/invest/${item.slug?.current ?? ''}`}
+                          aria-current={isActive ? 'page' : undefined}
                           className="group transition-all duration-150 py-3 flex items-center gap-2 w-full"
                         >
                           <span className={`text-base ${isActive ? 'text-brand-primary font-bold' : 'text-gray-500 font-light group-hover:font-bold'}`}>
@@ -119,6 +109,8 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
                   })}
                 </nav>
               </div>
+
+              {showFactsheet && factsheetUrl && <FactSheetCard fileName={factsheetName} url={factsheetUrl} />}
             </aside>
 
             {/* Right Detailed Content */}
@@ -187,28 +179,9 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
                 </div>
               )}
 
-              {/* Factsheet Download Section */}
-              {(data.factsheetVisible ?? true) && factsheetUrl && (
-                <div className="bg-[#e8f4e8] border border-brand-primary rounded-md px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
-                  <div className="text-left">
-                    <h4 className="text-sm font-bold text-gray-800">{factsheetName}</h4>
-                  </div>
-                  
-                  <div className="flex items-center gap-6">
-                    <button
-                      onClick={() => { handleView(factsheetUrl, factsheetName); }}
-                      className="text-brand-primary hover:text-brand-dark text-sm font-bold transition-colors"
-                    >
-                      View
-                    </button>
-                    <button
-                      onClick={() => { handleDownload(factsheetUrl, factsheetName); }}
-                      className="text-gray-500 hover:text-brand-dark text-sm font-light transition-colors"
-                    >
-                      Download
-                    </button>
-                  </div>
-                </div>
+              {/* Service-specific call to action */}
+              {hasServiceCta && cta && data.ctaHeading && (
+                <ServiceCtaCard heading={data.ctaHeading} button={cta} />
               )}
 
             </article>
@@ -217,12 +190,15 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
         </div>
       </section>
 
-      <FooterCTA 
-        isVisible={data.footerCtaVisible ?? fallback.footerCtaVisible}
-        text={data.footerCtaText ?? fallback.footerCtaText}
-        boldText={data.footerCtaBoldText ?? fallback.footerCtaBoldText}
-        buttonConfig={data.footerCtaButton?.label ? data.footerCtaButton : fallback.footerCtaButton}
-      />
+      {/* The approved design closes service pages with the in-article CTA; the footer CTA is only a fallback. */}
+      {!hasServiceCta && (
+        <FooterCTA
+          isVisible={data.footerCtaVisible ?? fallback.footerCtaVisible}
+          text={data.footerCtaText ?? fallback.footerCtaText}
+          boldText={data.footerCtaBoldText ?? fallback.footerCtaBoldText}
+          buttonConfig={data.footerCtaButton?.label ? data.footerCtaButton : fallback.footerCtaButton}
+        />
+      )}
     </div>
   );
 };

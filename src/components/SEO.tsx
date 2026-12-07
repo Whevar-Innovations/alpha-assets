@@ -8,9 +8,10 @@ interface SEOProps {
   description?: string;
   ogImage?: SanityImage;
   preloadImage?: string;
+  noIndex?: boolean;
 }
 
-export const SEO: React.FC<SEOProps> = ({ title, description, ogImage, preloadImage }) => {
+export const SEO: React.FC<SEOProps> = ({ title, description, ogImage, preloadImage, noIndex = false }) => {
   const siteName = 'Alpha Asset Managers';
   const fullTitle = title ? `${title} | ${siteName}` : siteName;
   const defaultDesc = 'Alpha Asset Managers provides professional investment management services, helping individuals and institutions grow and preserve their wealth.';
@@ -21,6 +22,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description, ogImage, preloadIm
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={description ?? defaultDesc} />
+      {noIndex && <meta name="robots" content="noindex" />}
       {imgUrl && <meta property="og:image" content={imgUrl} />}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description ?? defaultDesc} />

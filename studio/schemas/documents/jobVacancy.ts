@@ -17,7 +17,8 @@ export const jobVacancy = defineType({
       name: 'status',
       type: 'string',
       title: 'Status',
-      description: 'Only vacancies set to "Open" are visible on the website.',
+      description:
+        'A vacancy is visible on the website only while it is "Open" and its closing date has not passed. Set to "Closed" to take it down early.',
       options: {
         list: [
           { title: 'Open', value: 'Open' },
@@ -97,9 +98,18 @@ export const jobVacancy = defineType({
     {
       name: 'deadline',
       type: 'date',
-      title: 'Application Deadline (Optional)',
-      description: 'Optional date when applications close.',
+      title: 'Closing Date',
+      description:
+        'Last day applications are accepted (inclusive, Kampala time). The vacancy disappears from the website automatically after this date.',
       group: 'content',
+      validation: (Rule) =>
+        Rule.required().custom((value, context) => {
+          const posted = (context.document as { datePosted?: string } | undefined)?.datePosted;
+          if (value && posted && value < posted) {
+            return 'Closing date cannot be before the date posted.';
+          }
+          return true;
+        }),
     },
     {
       name: 'summary',
@@ -179,12 +189,33 @@ export const jobVacancy = defineType({
       department: 'department',
       location: 'location',
       status: 'status',
+      deadline: 'deadline',
     },
-    prepare({ title, department, location, status }) {
-      const statusIcon = status === 'Open' ? '🟢' : status === 'Closed' ? '🔴' : '🟡';
+    prepare({ title, department, location, status, deadline }) {
+      const today = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const msPerDay = 24 * 60 * 60 * 1000;
+      let icon = '🟡';
+      let badge: string = status ?? 'Draft';
+
+      if (status === 'Open') {
+        if (!deadline) {
+          icon = '🟢';
+          badge = 'Live (no closing date)';
+        } else if (deadline < today) {
+          icon = '🔴';
+          badge = `Expired ${deadline}`;
+        } else {
+          const days = Math.round((Date.parse(deadline) - Date.parse(today)) / msPerDay);
+          icon = days <= 7 ? '🟠' : '🟢';
+          badge = days === 0 ? 'Closes today' : `Live · ${days} day${days === 1 ? '' : 's'} left`;
+        }
+      } else if (status === 'Closed') {
+        icon = '⚪';
+      }
+
       return {
-        title: `${statusIcon} ${title || 'Untitled Vacancy'}`,
-        subtitle: [department, location, status].filter(Boolean).join(' • '),
+        title: `${icon} ${title || 'Untitled Vacancy'}`,
+        subtitle: [badge, department, location].filter(Boolean).join(' • '),
       };
     },
   },
