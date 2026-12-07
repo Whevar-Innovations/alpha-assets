@@ -101,6 +101,7 @@ export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSet
 export const SERVICE_DETAIL_QUERY = `*[_type == "service" && slug.current == $slug && isActive == true][0]{
   title, slug, category, description,
   detailImage, featuresVisible, bulletsTitle, bullets, factsheetVisible, factsheet{ asset->{url, originalFilename} },
+  ctaHeading, ctaButton{ label, linkType, url, variant, isVisible },
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 

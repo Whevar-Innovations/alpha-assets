@@ -61,6 +61,8 @@ export interface ServiceItem extends FooterCTAData {
   bullets?: { _type: 'serviceFeatureItem'; _key?: string; text: string; isVisible?: boolean }[];
   factsheetVisible?: boolean;
   factsheet?: { asset?: { url?: string; originalFilename?: string } };
+  ctaHeading?: string;
+  ctaButton?: CTAButton;
   order?: number;
   isActive?: boolean;
 }

@@ -32,7 +32,7 @@ const LogoColumn: React.FC<LogoColumnProps> = ({ id, group, className }) => {
       {logos.length > 0 && (
         <ul
           aria-labelledby={group.heading?.trim() ? id : undefined}
-          className="flex flex-wrap items-center justify-center md:justify-start gap-10"
+          className="flex flex-wrap items-center justify-center md:justify-start gap-x-10 gap-y-5"
         >
           {logos.map((partner, idx) => (
             <li key={`${partner.name}-${String(idx)}`} className="flex items-center">
