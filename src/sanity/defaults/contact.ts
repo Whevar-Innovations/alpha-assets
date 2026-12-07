@@ -19,6 +19,7 @@ export const contactDefaults: ContactPageData = {
   contactSubtext: 'Have questions about our investment solutions or looking to register an account? Drop us a message or visit our office.',
   formVisible: true,
   formHeading: 'Send a Message',
+  defaultPhoneCountry: 'UG',
   formSuccessHeading: 'Message Sent Successfully!',
   formSuccessMessage: 'Thank you for reaching out. An investment advisor will contact you within the next 24 working hours.',
   footerCtaVisible: false,

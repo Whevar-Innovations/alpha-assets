@@ -225,6 +225,8 @@ export interface ContactPageData extends FooterCTAData {
   contactSubtext?: string;
   formVisible?: boolean;
   formHeading?: string;
+  /** ISO 3166-1 alpha-2 code used when the visitor's country can't be detected. */
+  defaultPhoneCountry?: string;
   formSuccessHeading?: string;
   formSuccessMessage?: string;
 }

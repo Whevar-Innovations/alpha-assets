@@ -66,7 +66,7 @@ export const NEWS_QUERY = `*[_type == "newsPage" && _id == "newsPage"][0]{
 export const CONTACT_QUERY = `*[_type == "contactPage" && _id == "contactPage"][0]{
   pageVisible, seo, heroVisible, hero{ heading, backgroundImage{ image{ asset->{url, metadata} }, alt, url }, ctaButton{ label, linkType, url, variant, isVisible } },
   contactVisible, contactHeading, contactSubtext,
-  formVisible, formHeading, formSuccessHeading, formSuccessMessage,
+  formVisible, formHeading, defaultPhoneCountry, formSuccessHeading, formSuccessMessage,
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 
