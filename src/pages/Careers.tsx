@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Briefcase, MapPin, Clock, Calendar, ArrowRight, Mail } from 'lucide-react';
+import { Briefcase, MapPin, Clock, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '../components/UI/Button';
 import { FooterCTA } from '../components/UI/FooterCTA';
 import { SEO } from '../components/SEO';
@@ -241,22 +241,21 @@ export const Careers: React.FC = () => {
             </div>
           ) : (
             /* Clean On-Brand Empty State */
-            <div className="max-w-xl mx-auto text-center py-16 px-6 bg-brand-cardBg rounded-3xl border border-teal-100">
-              <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-5 shadow-sm text-brand-primary">
-                <Briefcase size={28} />
+            <div className="max-w-[44rem] mx-auto text-center bg-white border border-dashed border-[#cbd5d1] rounded-[1.25rem] md:rounded-3xl px-[22px] py-10 md:px-12 md:py-14 flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full bg-brand-faqBg text-brand-primary flex items-center justify-center mb-5">
+                <Briefcase size={28} aria-hidden="true" />
               </div>
-              <h3 className="text-2xl font-light text-brand-dark mb-3">
+              <h3 className="text-[22px] md:text-[26px] leading-tight font-bold text-brand-dark mb-3 [text-wrap:balance]">
                 {pageData.noVacanciesTitle ?? careersDefaults.noVacanciesTitle}
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-light mb-6">
+              <p className="text-base leading-[1.65] text-[#4b5563] font-light max-w-[34rem] [text-wrap:pretty]">
                 {pageData.noVacanciesMessage ?? careersDefaults.noVacanciesMessage}
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="flex flex-col items-center gap-[18px] mt-7 w-full sm:w-auto">
                 <a
                   href={`mailto:${cvEmail}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-brand-primary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-opacity-95 transition-all shadow-sm"
+                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-full px-[30px] py-[15px] bg-brand-green text-brand-primary text-[13px] font-bold uppercase tracking-[0.08em] transition-colors duration-200 hover:bg-[#c4ebac]"
                 >
-                  <Mail size={16} />
                   {pageData.cvButtonLabel ?? careersDefaults.cvButtonLabel}
                 </a>
                 {linkedinUrl && (
@@ -264,7 +263,7 @@ export const Careers: React.FC = () => {
                     href={linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-white text-brand-primary border border-brand-primary text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-brand-primary hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-brand-primary hover:text-brand-dark hover:underline underline-offset-[3px]"
                   >
                     <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M19 0h-14c-2.8 0-5 2.2-5 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5v-14c0-2.8-2.2-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.3c-.9 0-1.7-.8-1.7-1.7s.8-1.7 1.7-1.7 1.7.8 1.7 1.7-.8 1.7-1.7 1.7zm13.5 12.3h-3v-5.6c0-3.4-4-3.1-4 0v5.6h-3v-11h3v1.8c1.4-2.6 7-2.8 7 2.5v6.7z" />

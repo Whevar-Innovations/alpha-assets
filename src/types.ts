@@ -242,6 +242,9 @@ export interface SiteSettingsData extends FooterCTAData {
   navItems?: { label: string; path: string; isDisabled: boolean; order?: number; isVisible?: boolean }[];
   primaryLogo?: SanityImage;
   whiteLogo?: SanityImage;
+  accountButton?: CTAButton;
+  socialHeading?: string;
+  newsletterVisible?: boolean;
   socialLinks?: SocialLink[];
   contactInfo?: { address?: string; phone?: string; email?: string; officeHours?: string };
   regulatoryText?: string;

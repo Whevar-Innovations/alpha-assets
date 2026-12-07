@@ -67,6 +67,8 @@ export const CONTACT_QUERY = `*[_type == "contactPage" && _id == "contactPage"][
 
 export const SITE_SETTINGS_QUERY = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
   navItems[] | order(order asc),
+  accountButton{ label, linkType, url, variant, isVisible },
+  socialHeading, newsletterVisible,
   footerContent[]{
     title,
     links[]{

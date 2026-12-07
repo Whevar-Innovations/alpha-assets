@@ -20,10 +20,26 @@ export const siteSettings = defineType({
   fields: [
     // Navigation
     { name: 'navItems', type: 'array', of: [{ type: 'navItem' }], title: 'Main Navigation', group: 'navigation' },
-    
+    {
+      name: 'accountButton',
+      type: 'ctaButton',
+      title: 'Create Account / Login Button',
+      description: 'Shown at the end of the header menu. Switch off or clear the URL to hide it.',
+      group: 'navigation',
+    },
+
     // Footer
     { name: 'contactInfo', type: 'contactInfo', title: 'Global Contact Info', group: 'footer' },
+    { name: 'socialHeading', type: 'string', title: 'Social Links Heading', initialValue: 'Connect With Us', group: 'footer' },
     { name: 'socialLinks', type: 'array', of: [{ type: 'socialLink' }], title: 'Social Media Links', group: 'footer' },
+    {
+      name: 'newsletterVisible',
+      type: 'boolean',
+      title: 'Show Newsletter Sign-up in Footer',
+      description: 'Off by default. The approved design no longer shows the newsletter form.',
+      initialValue: false,
+      group: 'footer',
+    },
     { name: 'regulatoryText', type: 'string', title: 'Regulatory Disclaimer', group: 'footer' },
     { name: 'copyrightText', type: 'string', title: 'Copyright Text', group: 'footer' },
     { 

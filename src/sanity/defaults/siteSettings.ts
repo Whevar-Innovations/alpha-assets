@@ -15,6 +15,15 @@ export const siteSettingsDefaults: SiteSettingsData = {
     { label: 'News & Insights', path: '/news', isDisabled: false, order: 5, isVisible: true },
     { label: 'Contact', path: '/contact', isDisabled: false, order: 6, isVisible: true },
   ],
+  accountButton: {
+    label: 'Create Account / Login',
+    linkType: 'external',
+    url: 'https://invest.alphaeastafrica.com/',
+    variant: 'outline',
+    isVisible: true,
+  },
+  socialHeading: 'Connect With Us',
+  newsletterVisible: false,
   contactInfo: {
     address: 'Regency Plaza, 30 Lugogo Bypass\nKampala, Uganda',
     phone: '+256 393 003 397',
@@ -26,6 +35,8 @@ export const siteSettingsDefaults: SiteSettingsData = {
     { platform: 'Instagram', url: 'https://instagram.com', isVisible: true },
     { platform: 'LinkedIn', url: 'https://linkedin.com', isVisible: true },
     { platform: 'TikTok', url: 'https://tiktok.com', isVisible: true },
+    { platform: 'YouTube', url: 'https://youtube.com', isVisible: true },
+    { platform: 'X', url: 'https://x.com', isVisible: true },
   ],
   regulatoryText: 'Licensed & Regulated by the Capital Markets Authority',
   copyrightText: '© 2026 Alpha Asset Managers, All Rights Reserved',
@@ -33,18 +44,9 @@ export const siteSettingsDefaults: SiteSettingsData = {
     {
       title: 'Company',
       links: [
+        createCustomLink('Invest Today', '/invest'),
         createCustomLink('Investment Philosophy', '/about#investment-philosophy'),
-        createCustomLink('Our People', '/about#our-team'),
         createCustomLink('Corporate Governance', '/about#corporate-governance'),
-      ]
-    },
-    {
-      title: 'Helpful Links',
-      links: [
-        createCustomLink('Privacy Policy', '/legal/privacy-policy'),
-        createCustomLink('Terms of Use', '/legal/terms-of-use'),
-        createCustomLink('Cookie Policy', '/legal/cookie-policy'),
-        createCustomLink('Careers', '/careers'),
       ]
     },
     {
@@ -53,7 +55,14 @@ export const siteSettingsDefaults: SiteSettingsData = {
         createCustomLink('Macro Insights', '/news?category=Market+Update#articles'),
         createCustomLink('Finance knowledge', '/news?category=Investment+Advice#articles'),
         createCustomLink('Market research', '/news?category=Market+Update#articles'),
-        { label: 'Risk advisory', linkType: 'none' },
+        createCustomLink('Risk advisory', '/risk-advisory'),
+      ]
+    },
+    {
+      title: 'Helpful Links',
+      links: [
+        createCustomLink('Privacy Policy', '/legal/privacy-policy'),
+        createCustomLink('Careers', '/careers'),
       ]
     }
   ],
