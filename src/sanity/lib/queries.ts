@@ -133,15 +133,17 @@ export const CAREERS_PAGE_QUERY = `*[_type == "careersPage" && _id == "careersPa
   pageVisible, seo,
   heroVisible, hero{ heading, backgroundImage{ image{ asset->{url, metadata} }, alt, url }, ctaButton{ label, linkType, url, variant, isVisible } },
   introHeading, introDescription, noVacanciesTitle, noVacanciesMessage,
+  cvEmail, cvButtonLabel, linkedinButtonLabel, linkedinUrl,
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;
 
-export const JOB_VACANCIES_QUERY = `*[_type == "jobVacancy" && status == "Open"] | order(datePosted desc, order asc){
+/** `$today` is a `YYYY-MM-DD` date in Kampala time. The closing day is inclusive. */
+export const JOB_VACANCIES_QUERY = `*[_type == "jobVacancy" && status == "Open" && (!defined(deadline) || deadline >= $today)] | order(datePosted desc, order asc){
   _id, title, slug, department, location, employmentType, datePosted, deadline, summary,
   applicationType, applicationEmail, applicationUrl, status, order
 }`;
 
-export const JOB_VACANCY_DETAIL_QUERY = `*[_type == "jobVacancy" && slug.current == $slug && status == "Open"][0]{
+export const JOB_VACANCY_DETAIL_QUERY = `*[_type == "jobVacancy" && slug.current == $slug && status == "Open" && (!defined(deadline) || deadline >= $today)][0]{
   _id, title, slug, department, location, employmentType, datePosted, deadline, summary, description,
   applicationType, applicationEmail, applicationUrl, showApplyButton, status, seo
 }`;

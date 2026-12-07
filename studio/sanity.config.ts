@@ -28,7 +28,49 @@ export default defineConfig({
             S.listItem().title('🏷️ Article Categories').child(S.documentTypeList('articleCategory').title('Article Categories')),
             S.listItem().title('✍️ Authors').child(S.documentTypeList('author').title('Authors')),
             S.listItem().title('👥 Team Members').child(S.documentTypeList('teamMember').title('Team Members')),
-            S.listItem().title('🎯 Job Vacancies').child(S.documentTypeList('jobVacancy').title('Job Vacancies')),
+            S.listItem()
+              .title('🎯 Job Vacancies')
+              .child(
+                S.list()
+                  .title('Job Vacancies')
+                  .items([
+                    S.listItem()
+                      .title('🟢 Live now')
+                      .child(
+                        S.documentList()
+                          .title('Live now')
+                          .filter('_type == "jobVacancy" && status == "Open" && (!defined(deadline) || deadline >= string::split(string(now()), "T")[0])')
+                          .defaultOrdering([{field: 'deadline', direction: 'asc'}])
+                      ),
+                    S.listItem()
+                      .title('🟠 Closing within 7 days')
+                      .child(
+                        S.documentList()
+                          .title('Closing within 7 days')
+                          .filter(
+                            '_type == "jobVacancy" && status == "Open" && defined(deadline) && deadline >= string::split(string(now()), "T")[0] && dateTime(deadline + "T00:00:00Z") <= dateTime(now()) + 60*60*24*7'
+                          )
+                          .defaultOrdering([{field: 'deadline', direction: 'asc'}])
+                      ),
+                    S.listItem()
+                      .title('🔴 Expired')
+                      .child(
+                        S.documentList()
+                          .title('Expired')
+                          .filter('_type == "jobVacancy" && status == "Open" && defined(deadline) && deadline < string::split(string(now()), "T")[0]')
+                          .defaultOrdering([{field: 'deadline', direction: 'desc'}])
+                      ),
+                    S.listItem()
+                      .title('⚪ Drafts & closed')
+                      .child(
+                        S.documentList()
+                          .title('Drafts & closed')
+                          .filter('_type == "jobVacancy" && status in ["Draft", "Closed"]')
+                      ),
+                    S.divider(),
+                    S.listItem().title('All vacancies').child(S.documentTypeList('jobVacancy').title('All Job Vacancies')),
+                  ])
+              ),
             S.listItem().title('📜 Policy Pages').child(S.documentTypeList('policyPage').title('Policy Pages')),
             S.divider(),
             S.listItem().title('⚙️ Site Settings').child(S.document().schemaType('siteSettings').documentId('siteSettings')),

@@ -286,6 +286,10 @@ export interface CareersPageData extends FooterCTAData {
   introDescription?: string;
   noVacanciesTitle?: string;
   noVacanciesMessage?: string;
+  cvEmail?: string;
+  cvButtonLabel?: string;
+  linkedinButtonLabel?: string;
+  linkedinUrl?: string;
 }
 
 export interface PensionAdvantageItem {

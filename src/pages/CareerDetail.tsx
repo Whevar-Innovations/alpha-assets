@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Briefcase, MapPin, Calendar, Mail, ExternalLink } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -8,39 +8,41 @@ import bannerBg from '../assets/images/banner_bg.jpg';
 
 import { useSanityPage } from '../sanity/hooks/useSanityPage';
 import { JOB_VACANCY_DETAIL_QUERY, JOB_VACANCIES_QUERY } from '../sanity/lib/queries';
-import { fallbackJobVacancies } from '../sanity/defaults/careers';
+import { formatVacancyDate, isVacancyOpen, todayInKampala } from '../utils/vacancy';
 import type { JobVacancyItem } from '../types';
+
+const NO_VACANCIES: JobVacancyItem[] = [];
 
 export const CareerDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const [today] = useState<string>(() => todayInKampala());
 
-  const fallbackVacancy =
-    fallbackJobVacancies.find((v) => v.slug?.current === slug || v._id === slug) ??
-    fallbackJobVacancies[0];
-
-  const { data: vacancy, isLoading } = useSanityPage<JobVacancyItem>(
+  // No seed fallback: an unknown, closed or expired slug must never show another job.
+  const { data: vacancy, isLoading } = useSanityPage<JobVacancyItem | null>(
     JOB_VACANCY_DETAIL_QUERY,
-    fallbackVacancy,
-    { slug }
+    null,
+    { slug, today }
   );
 
   // Fetch all open vacancies for the sidebar list
   const { data: allVacancies } = useSanityPage<JobVacancyItem[]>(
     JOB_VACANCIES_QUERY,
-    fallbackJobVacancies
+    NO_VACANCIES,
+    { today }
   );
 
   if (isLoading) {
     return <CareerDetailSkeleton />;
   }
 
-  if (vacancy.status !== 'Open') {
+  if (!vacancy || !isVacancyOpen(vacancy)) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-3xl font-light text-brand-dark mb-3">Vacancy Not Found</h2>
+        <SEO title="Position closed | Careers" noIndex />
+        <h2 className="text-3xl font-light text-brand-dark mb-3">This position has closed</h2>
         <p className="text-gray-500 mb-6 max-w-md">
-          This position may have closed or is no longer available.
+          This vacancy is no longer accepting applications. Browse our current openings or send us your CV.
         </p>
         <Button variant="primary" onClick={() => { void navigate('/careers'); }}>
           Browse All Open Positions
@@ -49,16 +51,15 @@ export const CareerDetail: React.FC = () => {
     );
   }
 
-  const formattedDate = vacancy.datePosted
-    ? new Date(vacancy.datePosted).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      })
-    : null;
+  const formattedDate = formatVacancyDate(vacancy.datePosted);
+  const formattedDeadline = formatVacancyDate(vacancy.deadline, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   const otherVacancies = allVacancies
-    .filter((v) => v.status === 'Open' && v._id !== vacancy._id)
+    .filter((v) => isVacancyOpen(v) && v._id !== vacancy._id)
     .slice(0, 3);
 
   const isEmailApp = vacancy.applicationType === 'Email' || (!vacancy.applicationType && !!vacancy.applicationEmail);
@@ -206,16 +207,10 @@ export const CareerDetail: React.FC = () => {
                   <span className="text-xs text-gray-400 block uppercase tracking-wider mb-1">Employment Type</span>
                   <span className="font-medium text-brand-dark">{vacancy.employmentType ?? 'Full-time'}</span>
                 </div>
-                {vacancy.deadline && (
+                {formattedDeadline && (
                   <div>
-                    <span className="text-xs text-gray-400 block uppercase tracking-wider mb-1">Deadline</span>
-                    <span className="font-medium text-brand-primary">
-                      {new Date(vacancy.deadline).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </span>
+                    <span className="text-xs text-gray-400 block uppercase tracking-wider mb-1">Closing Date</span>
+                    <span className="font-medium text-brand-primary">{formattedDeadline}</span>
                   </div>
                 )}
               </div>
