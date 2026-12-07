@@ -15,6 +15,7 @@ import { PolicyPage } from './pages/PolicyPage';
 import { Careers } from './pages/Careers';
 import { CareerDetail } from './pages/CareerDetail';
 import { PensionCalculatorPage } from './pages/PensionCalculatorPage';
+import { RiskAdvisory } from './pages/RiskAdvisory';
 
 export const App: React.FC = () => {
   return (
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/careers/:slug" element={<CareerDetail />} />
+              <Route path="/risk-advisory" element={<RiskAdvisory />} />
               <Route path="/legal/:slug" element={<PolicyPage />} />
             </Routes>
           </main>

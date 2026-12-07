@@ -9,6 +9,7 @@ export const PAGE_ROUTES: Record<PageKey, readonly string[]> = {
   contact: ['/contact'],
   careers: ['/careers'],
   calculator: ['/calculator', '/pensions-calculator'],
+  riskAdvisory: ['/risk-advisory'],
 };
 
 export const pageVisibilityDefaults: PageVisibilityData = {};

@@ -6,7 +6,7 @@ export interface SanityImage {
 }
 
 /** Singleton pages whose `pageVisible` flag controls menu visibility. */
-export type PageKey = 'home' | 'about' | 'invest' | 'news' | 'contact' | 'careers' | 'calculator';
+export type PageKey = 'home' | 'about' | 'invest' | 'news' | 'contact' | 'careers' | 'calculator' | 'riskAdvisory';
 
 /** `null` means the field or document is missing in Sanity (treated as visible). */
 export type PageVisibilityData = Partial<Record<PageKey, boolean | null>>;
@@ -322,6 +322,49 @@ export interface PensionFAQItem {
   question: string;
   answer: string;
   isVisible?: boolean;
+}
+
+export interface RiskPointItem {
+  _key?: string;
+  title: string;
+  description?: string;
+  isVisible?: boolean;
+}
+
+export interface RiskAdvisoryPageData extends FooterCTAData {
+  seo?: SEOData;
+  pageVisible?: boolean;
+  heroVisible?: boolean;
+  hero?: PageHeaderData;
+  introEyebrow?: string;
+  introHeading?: string;
+  introLead?: string;
+  introNote?: string;
+  glanceVisible?: boolean;
+  glanceEyebrow?: string;
+  glanceHeading?: string;
+  glanceItems?: RiskPointItem[];
+  keyRisksVisible?: boolean;
+  keyRisksEyebrow?: string;
+  keyRisksHeading?: string;
+  keyRisks?: RiskPointItem[];
+  factSheetVisible?: boolean;
+  factSheetTitle?: string;
+  factSheetDescription?: string;
+  factSheetDate?: string;
+  factSheetFile?: { asset?: { url?: string; originalFilename?: string } };
+  manageVisible?: boolean;
+  manageEyebrow?: string;
+  manageHeading?: string;
+  manageItems?: { _key?: string; title: string; description: string; icon?: { name?: string }; isVisible?: boolean }[];
+  manageCaveat?: string;
+  stepsVisible?: boolean;
+  stepsEyebrow?: string;
+  stepsHeading?: string;
+  steps?: RiskPointItem[];
+  importantVisible?: boolean;
+  importantHeading?: string;
+  importantInfo?: unknown[];
 }
 
 export interface PensionCalculatorPageData extends FooterCTAData {

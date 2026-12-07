@@ -156,6 +156,19 @@ export const JOB_VACANCY_DETAIL_QUERY = `*[_type == "jobVacancy" && slug.current
   applicationType, applicationEmail, applicationUrl, showApplyButton, status, seo
 }`;
 
+export const RISK_ADVISORY_QUERY = `*[_type == "riskAdvisoryPage" && _id == "riskAdvisoryPage"][0]{
+  pageVisible, seo,
+  heroVisible, hero{ heading, backgroundImage{ image{ asset->{url, metadata} }, alt, url }, ctaButton{ label, linkType, url, variant, isVisible } },
+  introEyebrow, introHeading, introLead, introNote,
+  glanceVisible, glanceEyebrow, glanceHeading, glanceItems[]{ _key, title, description, isVisible },
+  keyRisksVisible, keyRisksEyebrow, keyRisksHeading, keyRisks[]{ _key, title, description, isVisible },
+  factSheetVisible, factSheetTitle, factSheetDescription, factSheetDate, factSheetFile{ asset->{url, originalFilename} },
+  manageVisible, manageEyebrow, manageHeading, manageItems[]{ _key, title, description, icon, isVisible }, manageCaveat,
+  stepsVisible, stepsEyebrow, stepsHeading, steps[]{ _key, title, description, isVisible },
+  importantVisible, importantHeading, importantInfo,
+  footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
+}`;
+
 export const PENSION_CALCULATOR_QUERY = `*[_type == "pensionCalculatorPage" && _id in ["pensionCalculatorPage", "drafts.pensionCalculatorPage"]] | order(_updatedAt desc)[0]{
   pageVisible, seo,
   heroVisible, heroSubtitle, heroHeading, heroDescription,
@@ -178,5 +191,6 @@ export const PAGE_VISIBILITY_QUERY = `{
   "news": *[_type == "newsPage" && _id == "newsPage"][0].pageVisible,
   "contact": *[_type == "contactPage" && _id == "contactPage"][0].pageVisible,
   "careers": *[_type == "careersPage" && _id == "careersPage"][0].pageVisible,
+  "riskAdvisory": *[_type == "riskAdvisoryPage" && _id == "riskAdvisoryPage"][0].pageVisible,
   "calculator": *[_type == "pensionCalculatorPage" && _id in ["pensionCalculatorPage", "drafts.pensionCalculatorPage"]] | order(_updatedAt desc)[0].pageVisible
 }`;

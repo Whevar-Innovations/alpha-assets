@@ -13,6 +13,8 @@ import { policyPage } from './documents/policyPage'
 import { jobVacancy } from './documents/jobVacancy'
 import { careersPage } from './documents/careersPage'
 import { pensionCalculatorPage } from './documents/pensionCalculatorPage'
+import { riskAdvisoryPage } from './documents/riskAdvisoryPage'
+import { riskPoint } from './objects/riskPoint'
 
 import { iconPicker } from './objects/iconPicker'
 import { seo } from './objects/seo'
@@ -48,6 +50,7 @@ export const schemaTypes = [
   coreValueItem,
   partnerLogo,
   logoGroup,
+  riskPoint,
   socialLink,
   navItem,
   contactInfo,
@@ -72,4 +75,5 @@ export const schemaTypes = [
   jobVacancy,
   careersPage,
   pensionCalculatorPage,
+  riskAdvisoryPage,
 ]
