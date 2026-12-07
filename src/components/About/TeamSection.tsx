@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, X } from 'lucide-react';
 import { SanityImage } from '../UI/SanityImage';
 import type { TeamMember } from '../../types';
@@ -97,6 +98,71 @@ const BioPanel: React.FC<BioPanelProps> = ({ id, member, columns, columnIndex, o
   );
 };
 
+interface BioSheetProps {
+  id: string;
+  member: TeamMember;
+  onClose: () => void;
+}
+
+/** Phone layout: bottom-sheet drawer with a dimmed backdrop; the page behind stops scrolling. */
+const BioSheet: React.FC<BioSheetProps> = ({ id, member, onClose }) => {
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    sheetRef.current?.focus({ preventScroll: true });
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  return createPortal(
+    <>
+      <div className="fixed inset-0 z-50 bg-black/40 animate-fade-in" onClick={onClose} aria-hidden="true" />
+      <div
+        ref={sheetRef}
+        id={id}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${member.name} profile`}
+        tabIndex={-1}
+        className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up focus:outline-none"
+      >
+        <div className="bg-white rounded-t-3xl shadow-2xl flex flex-col" style={{ maxHeight: '75dvh' }}>
+          <div className="flex justify-center pt-3 pb-1 shrink-0">
+            <div className="w-10 h-1 rounded-full bg-gray-200" aria-hidden="true" />
+          </div>
+          <div className="flex items-start justify-between px-6 pt-3 pb-4 border-b border-gray-100 shrink-0">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-brand-primary mb-1">{member.name}</p>
+              <h3 className="text-[13px] font-extrabold text-brand-dark uppercase leading-snug tracking-wide whitespace-pre-line">
+                {member.role}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close profile"
+              className="text-[#758E87] hover:text-brand-dark p-1.5 hover:bg-gray-100 rounded-full transition-all duration-150 shrink-0 ml-4 mt-0.5"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="overflow-y-auto px-6 py-5 space-y-4">
+            {splitBio(member.bio ?? '').map((paragraph, i) => (
+              <p key={i} className="text-[13px] leading-relaxed text-[#4a7060] font-light">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>,
+    document.body
+  );
+};
+
 interface MemberCardProps {
   member: TeamMember;
   isOpen: boolean;
@@ -165,6 +231,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ subtitle, heading, mem
   const baseId = useId();
   const panelId = `${baseId}-bio-panel`;
   const columns = useColumnCount();
+  const isDesktop = columns === 4;
   const [activeTab, setActiveTab] = useState<TeamTab>('board');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -267,7 +334,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ subtitle, heading, mem
                   panelId={panelId}
                   onToggle={handleToggle}
                 />
-                {selectedMember && index === panelAfterIndex && (
+                {selectedMember && isDesktop && index === panelAfterIndex && (
                   <BioPanel
                     id={panelId}
                     member={selectedMember}
@@ -281,6 +348,8 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ subtitle, heading, mem
           </div>
         </div>
       </div>
+
+      {selectedMember && !isDesktop && <BioSheet id={panelId} member={selectedMember} onClose={closePanel} />}
     </section>
   );
 };
