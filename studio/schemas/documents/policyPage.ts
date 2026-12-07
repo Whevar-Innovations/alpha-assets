@@ -19,8 +19,10 @@ export const policyPage = defineType({
   groups: [
     { name: 'content', title: 'Content', default: true },
     { name: 'settings', title: 'Settings' },
+    { name: 'seo', title: 'SEO', default: false },
   ],
   fields: [
+    { name: 'seo', type: 'seo', group: 'seo' },
     {
       name: 'pageVisible',
       type: 'boolean',

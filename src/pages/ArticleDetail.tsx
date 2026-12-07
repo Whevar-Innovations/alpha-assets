@@ -4,6 +4,7 @@ import { Calendar, Clock, User, ArrowLeft, ArrowRight } from 'lucide-react';
 
 import { FooterCTA } from '../components/UI/FooterCTA';
 import { SEO } from '../components/SEO';
+import { SITE_NAME, SITE_URL } from '../config/site';
 import { PortableText } from '../components/UI/PortableText';
 import { ArticleShareBar } from '../components/UI/ArticleShareBar';
 import { ArticleShareRow } from '../components/UI/ArticleShareRow';
@@ -106,10 +107,22 @@ const ArticleDetailContent: React.FC<ArticleDetailContentProps> = ({ slug, allAr
   return (
     <div className="flex flex-col min-h-screen">
       <SEO
-        title={article.title}
-        description={article.excerpt}
-        ogImage={article.coverImage}
+        title={article.seo?.metaTitle ?? article.title}
+        description={article.seo?.metaDescription ?? article.excerpt}
+        ogImage={article.seo?.ogImage ?? article.coverImage}
         preloadImage={coverUrl}
+        type="article"
+        publishedTime={article.publishedAt}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: article.title,
+          description: article.seo?.metaDescription ?? article.excerpt,
+          datePublished: article.publishedAt,
+          author: article.author?.name ? { '@type': 'Person', name: article.author.name } : undefined,
+          publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+          mainEntityOfPage: `${SITE_URL}/news/${slug}`,
+        }}
       />
 
       {/* ── Social Floating Share Bar (Desktop & Mobile) ─────────────── */}

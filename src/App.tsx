@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Navbar } from './components/Navigation/Navbar';
 import { Footer } from './components/Navigation/Footer';
 import { ScrollToTop } from './components/Navigation/ScrollToTop';
+import { RouteTracker } from './components/Analytics/RouteTracker';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Invest } from './pages/Invest';
@@ -22,6 +23,7 @@ export const App: React.FC = () => {
     <HelmetProvider>
       <Router>
         <ScrollToTop />
+        <RouteTracker />
         <div className="flex flex-col min-h-screen">
           <Navbar />
 

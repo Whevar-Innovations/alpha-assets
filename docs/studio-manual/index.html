@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Asset Managers — Website &amp; Studio Manual</title>
+<style>
+  :root{--dark:#002e2e;--primary:#005b5c;--green:#b0de96;--bg:#e8f4e8;--text:#243231;--muted:#5b6b69}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#fff}
+  header.cover{background:linear-gradient(135deg,var(--dark),var(--primary));color:#fff;padding:64px 24px}
+  header.cover .in,main,nav.toc{max-width:920px;margin:0 auto}
+  header.cover h1{margin:0 0 8px;font-size:38px;font-weight:600}
+  header.cover p{margin:0;color:var(--green);font-size:18px}
+  nav.toc{padding:32px 24px 0}
+  nav.toc h2{font-size:20px;color:var(--primary)}
+  nav.toc ol{columns:2;column-gap:32px;padding-left:20px;margin:0}
+  nav.toc a{color:var(--primary);text-decoration:none}
+  main{padding:8px 24px 80px}
+  h2{color:var(--primary);font-size:28px;margin:56px 0 12px;padding-top:24px;border-top:2px solid var(--bg)}
+  h3{color:var(--dark);font-size:19px;margin:28px 0 8px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid #d6e4e1;padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:var(--bg);color:var(--dark)}
+  code,kbd{background:#eef3f2;border-radius:4px;padding:1px 6px;font-size:.92em}
+  .tip,.warn,.note{border-left:5px solid var(--primary);background:var(--bg);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+  .warn{border-color:#b45309;background:#fff4e5}
+  figure{margin:20px 0}
+  figure img{max-width:100%;border:1px solid #d6e4e1;border-radius:10px;display:block}
+  figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+  .todo{border:2px dashed #9db5b0;border-radius:10px;padding:18px;color:var(--muted);background:#fafcfb;font-size:14px}
+  .todo b{color:var(--dark)}
+  ol.steps>li{margin:6px 0}
+  @media print{.todo{break-inside:avoid}figure{break-inside:avoid}h2{break-before:page}header.cover{padding:32px 24px}}
+  @media(max-width:640px){nav.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="in">
+  <h1>Website &amp; Studio Manual</h1>
+  <p>Setting up and managing alphaeastafrica.com from the Sanity Studio</p>
+</div></header>
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#quick">Quick answers: how do I…?</a></li>
+    <li><a href="#basics">Before you start: how the Studio works</a></li>
+    <li><a href="#settings">Site Settings (header, footer, branding)</a></li>
+    <li><a href="#home">Home page</a></li>
+    <li><a href="#about">About page and the team</a></li>
+    <li><a href="#invest">Invest page and Services</a></li>
+    <li><a href="#risk">Risk Advisory page</a></li>
+    <li><a href="#news">News &amp; Insights (articles)</a></li>
+    <li><a href="#contact">Contact page</a></li>
+    <li><a href="#careers">Careers and job vacancies</a></li>
+    <li><a href="#policy">Policy pages</a></li>
+    <li><a href="#checklist">First-time checklist (do this once)</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<h2 id="quick">Quick answers: how do I…?</h2>
+<p>Everything on the website is changed in the Studio. You never need to run commands or edit code. Find your task below and follow the link.</p>
+<table>
+  <tr><th>I want to…</th><th>Go to</th></tr>
+  <tr><td>Post a new job</td><td><a href="#careers">Section 9 — Posting a job</a></td></tr>
+  <tr><td>Take a job off the website early</td><td><a href="#careers">Section 9 — set Status to Closed</a></td></tr>
+  <tr><td>Change the e-mail used for CVs</td><td><a href="#careers">Section 9 — When no jobs are open</a></td></tr>
+  <tr><td>Publish a news article</td><td><a href="#news">Section 7</a></td></tr>
+  <tr><td>Add, hide or edit a team member or bio</td><td><a href="#about">Section 4</a></td></tr>
+  <tr><td>Add a regulator, partner or client logo</td><td><a href="#home">Section 3 — Adding a logo</a></td></tr>
+  <tr><td>Change a footer link, social icon or the address</td><td><a href="#settings">Section 2</a></td></tr>
+  <tr><td>Change the Create Account / Login button</td><td><a href="#settings">Section 2 — Navigation tab</a></td></tr>
+  <tr><td>Upload or replace a fact sheet PDF</td><td><a href="#invest">Section 5</a> (services) or <a href="#risk">Section 6</a> (Risk Advisory)</td></tr>
+  <tr><td>Change a service's "Visit the Client Portal" button</td><td><a href="#invest">Section 5 — Call to Action tab</a></td></tr>
+  <tr><td>Hide a section or a whole page</td><td><a href="#basics">Section 1 — Switches that hide things</a></td></tr>
+  <tr><td>Fix "I changed it but nothing happened"</td><td><a href="#trouble">Section 12</a></td></tr>
+  <tr><td>Set up the site content for the new design</td><td><a href="#checklist">Section 11 — First-time checklist</a></td></tr>
+</table>
+
+<h2 id="basics">1. Before you start: how the Studio works</h2>
+<p>Every piece of text, image, link and logo on the website comes from the Studio. Nothing needs a developer except new page designs.</p>
+
+<h3>Signing in</h3>
+<ol class="steps">
+  <li>Open the Studio address given to you (the live site's <code>/studio</code> page, or <code>localhost:3333</code> when working locally).</li>
+  <li>Choose your sign-in provider (Google, GitHub, or e-mail and password).</li>
+  <li>The left-hand menu lists every editable page and collection.</li>
+</ol>
+<figure><img src="images/studio-menu.png" alt="Studio left menu listing the editable pages and collections">
+<figcaption>The Studio menu: pages at the top, collections in the middle, Site Settings at the bottom.</figcaption></figure>
+
+<h3>Draft vs Published</h3>
+<p>Changes you type are saved automatically as a <b>Draft</b>. They are <b>not</b> on the website until you click <b>Publish</b> (bottom right of the editor).</p>
+<ul>
+  <li>The two tabs at the top of a document show <b>Published</b> and <b>Draft</b>. A small dot means that version exists.</li>
+  <li>After publishing, the bottom bar says "Last published … ago".</li>
+  <li>The website can take up to a minute or two to show a change, because it is cached. Refresh the page with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</li>
+</ul>
+<figure><img src="images/studio-home-clients.png" alt="Home Page document in the Studio showing the Our Clients tab with a Published and Draft toggle and the Publish button">
+<figcaption>A page document: field tabs along the top ("Our Clients" is open), the Published / Draft toggle, and "Last published" with the Publish button at the bottom.</figcaption></figure>
+
+<h3>Switches that hide things</h3>
+<p>Almost every section has a <b>"Show …"</b> or <b>"Visible on Website"</b> switch. Turn it off to hide the section without deleting its content. Each page also has <b>Page is Visible (Active)</b>; when off, visitors are sent to the home page.</p>
+
+<h3>Common building blocks</h3>
+<table>
+  <tr><th>Field</th><th>What it does</th></tr>
+  <tr><td>Page Header</td><td>The green banner at the top of a page: heading and background image.</td></tr>
+  <tr><td>SEO</td><td>Title and description shown in Google results and when the page is shared. Keep titles under 60 characters, descriptions under 160.</td></tr>
+  <tr><td>Footer CTA</td><td>The green "Let us help you build a strategy…" strip above the footer. Each page can show, hide or reword it.</td></tr>
+  <tr><td>Images</td><td>Always add the <b>Alt text</b> (a short description). It helps screen-reader users and search engines. Use JPG or PNG; very large photos are resized automatically.</td></tr>
+</table>
+
+<div class="tip"><b>Tip.</b> Not sure which field controls something on the site? Open the page's document and check its tabs (for example Home has Hero Banner, Video Features, Services, How We Work, Regulators &amp; Partners, Our Clients, FAQ, Footer CTA). The tab names match the order of the sections on the page.</div>
+
+<h2 id="settings">2. Site Settings (header, footer, branding)</h2>
+<p>Open <b>⚙️ Site Settings</b>. This controls everything that appears on every page. It has three tabs: <b>Navigation</b>, <b>Footer</b> and <b>Branding</b>.</p>
+
+<h3>Navigation tab</h3>
+<table>
+  <tr><th>Field</th><th>Use</th></tr>
+  <tr><td>Main Navigation</td><td>The menu items in the header. Each has a Label, a Path (for example <code>/about</code>), a Display Order, <i>Visible on Website</i>, and <i>Is Disabled (Coming Soon)</i> to grey it out.</td></tr>
+  <tr><td>Create Account / Login Button</td><td>The outlined button on the right of the header (and at the bottom of the mobile menu). Set the label and the link (currently <code>https://invest.alphaeastafrica.com/</code>, an external link). Turn off <i>Visible</i> to remove it.</td></tr>
+</table>
+<figure><img src="images/site-home-top.png" alt="Website header showing the navigation items and the Create Account / Login button">
+<figcaption>The header: menu items from Main Navigation and the Create Account / Login button.</figcaption></figure>
+<figure><img src="images/studio-settings-navigation.png" alt="Site Settings document with the Navigation tab showing Main Navigation and the Create Account / Login button fields">
+<figcaption>Site Settings › Navigation tab. Main Navigation is empty here, so the website uses its built-in menu; add items to take control of it.</figcaption></figure>
+
+<h3>Footer tab</h3>
+<table>
+  <tr><th>Field</th><th>Use</th></tr>
+  <tr><td>Footer Link Columns</td><td>The three link columns. Order them <b>Company, Resources, Helpful Links</b> (drag the ⋮⋮ handle). Open a link and choose its <b>Link Type</b>: <i>Internal Page</i> (pick a page), <i>Custom Path</i> (type a path such as <code>/risk-advisory</code>), <i>External URL</i>, <i>Downloadable File</i> (upload a PDF) or <i>Text Only</i> (greyed out, "coming soon").</td></tr>
+  <tr><td>Social Media Links</td><td>The round green icons under "Connect With Us": Facebook, Instagram, LinkedIn, TikTok, YouTube, X. Add the full profile address; switch off any you don't use.</td></tr>
+  <tr><td>Social Links Heading</td><td>The "Connect With Us" title.</td></tr>
+  <tr><td>Global Contact Info</td><td>Address, phone and e-mail shown in the footer and on the Contact page.</td></tr>
+  <tr><td>Regulatory Disclaimer / Copyright Text</td><td>The legal line at the bottom of the footer.</td></tr>
+  <tr><td>Show Newsletter Sign-up in Footer</td><td>Off by default. The design no longer shows it.</td></tr>
+  <tr><td>Global Footer CTA</td><td>The default green strip used on every page that doesn't override it.</td></tr>
+</table>
+<figure><img src="images/site-footer.png" alt="Website footer with logo, social icons, link columns and contact details">
+<figcaption>The footer as visitors see it.</figcaption></figure>
+<div class="warn"><b>Check your social links.</b> Each icon needs a real profile address. If an icon links to a generic address such as <code>https://www.youtube.com/</code>, replace it with your own profile.</div>
+
+<h3>Branding tab</h3>
+<p><b>Primary Logo (Dark)</b> is used in the header; <b>White Logo</b> is used on the dark footer. Upload transparent PNG or SVG files.</p>
+
+<h2 id="home">3. Home page</h2>
+<p>Open <b>🏠 Home Page</b>. Tabs follow the order of the page.</p>
+<table>
+  <tr><th>Tab</th><th>What you manage</th></tr>
+  <tr><td>Hero Banner</td><td>The sliding banner (up to 3 slides). Each <b>Hero Slide</b> has Heading, Highlighted Text (shown in green), Subtext, Background Image and up to two buttons. Drag slides to reorder.</td></tr>
+  <tr><td>Video Features</td><td>The video / feature block under the banner.</td></tr>
+  <tr><td>Services</td><td>Heading and subtext. The service cards themselves come from the <b>Services</b> collection (see section 5).</td></tr>
+  <tr><td>How We Work</td><td>Subtitle, heading and the steps.</td></tr>
+  <tr><td>Regulators &amp; Partners</td><td>Two columns side by side: <b>Our Regulators</b> (left) and <b>Our Partners</b> (right). Each has a heading, a description and <b>up to 5 logos</b>.</td></tr>
+  <tr><td>Our Clients</td><td>A row of client logos in full colour. Turn on <i>Show Our Clients Section</i>, set the heading and add logos. The section stays hidden until at least one logo exists.</td></tr>
+  <tr><td>FAQ</td><td>Heading, subtext and the question/answer items.</td></tr>
+  <tr><td>Footer CTA</td><td>Overrides the global green strip for this page.</td></tr>
+</table>
+
+<h3>Adding a logo (regulator, partner or client)</h3>
+<ol class="steps">
+  <li>Open the relevant tab and click <b>Add item</b>.</li>
+  <li>Enter the <b>Partner Name</b> (required).</li>
+  <li>Upload the <b>Logo Image</b> and fill its Alt text.</li>
+  <li>Optionally add the <b>Website URL</b>; the logo then links to it.</li>
+  <li>Keep <b>Visible on Website</b> on, then click <b>Publish</b>.</li>
+</ol>
+<p>Drag the handle (⋮⋮) on the left of an item to change the order. Use a logo with a transparent background and a wide shape for the best result.</p>
+<div class="note">Older "Partner &amp; Regulator Logos (legacy)" fields still exist but are hidden and no longer used. Use the two-column fields above.</div>
+
+<h2 id="about">4. About page and the team</h2>
+<p><b>📄 About Page</b> holds the page header, the intro ("Who We Are"), the video block, the quote section, core values, the investment committee, and the team section heading. Each has a <i>Show …</i> switch.</p>
+
+<h3>Managing team members</h3>
+<p>People are separate documents under <b>👥 Team Members</b>, not part of the About Page.</p>
+<table>
+  <tr><th>Field</th><th>Use</th></tr>
+  <tr><td>Name, Role</td><td>Shown on the card and at the top of the profile. Use a line break in the role if it is long.</td></tr>
+  <tr><td>Category</td><td><b>Board</b> or <b>Leadership</b>. This decides which tab on the website the person appears under.</td></tr>
+  <tr><td>Photo</td><td>A portrait with the head near the top. Same background colour across everyone looks best.</td></tr>
+  <tr><td>Bio</td><td>The profile text. <b>Leave a blank line between paragraphs.</b> If you leave the bio empty, the card is shown but cannot be opened.</td></tr>
+  <tr><td>Display Order</td><td>Lower numbers appear first.</td></tr>
+  <tr><td>Is Active?</td><td>Untick to hide a person without deleting them.</td></tr>
+</table>
+<figure><img src="images/site-about-team.png" alt="About page team section with Board and Leadership tabs and four board member cards">
+<figcaption>The team section. Visitors tap a card to open the profile: on desktop it opens in a panel below the row; on phones it slides up as a bottom drawer, one person per row.</figcaption></figure>
+<figure><img src="images/studio-team-member.png" alt="Team Member document showing Is Active, Name, Role and Category fields">
+<figcaption>A Team Member document: Is Active, Name, Role and Category (Board or Leadership), with Photo, Bio and Display Order below.</figcaption></figure>
+
+<h2 id="invest">5. Invest page and Services</h2>
+<p><b>💼 Invest Page</b> controls the page header, the Investment Strategies block and the heading above the services grid. The individual services live in <b>💼 Services</b>.</p>
+
+<h3>Editing a service</h3>
+<table>
+  <tr><th>Tab</th><th>Fields</th></tr>
+  <tr><td>Settings</td><td><b>Is Active?</b> (show/hide) and <b>Display Order</b>. The order also sets the order of the "Our Services" list in the sidebar. Current order: SMA, Direct Lending, Investment Advisory, Unit Trusts, Pension.</td></tr>
+  <tr><td>Card Display</td><td>Title, Card Description and Icon used on the Invest page grid.</td></tr>
+  <tr><td>Detail Page</td><td>Detail Page Image, the rich-text Description, Key Features / Bullets (with their own heading), and <b>Show Factsheet Section</b> with the <b>Factsheet PDF</b> upload.</td></tr>
+  <tr><td>Call to Action</td><td><b>Call to Action Heading</b> and <b>Call to Action Button</b> shown at the end of the article (for example "Visit the Client Portal" linking to the portal address).</td></tr>
+  <tr><td>Footer CTA (fallback)</td><td>Only used when the service has no Call to Action of its own.</td></tr>
+</table>
+<figure><img src="images/site-service.png" alt="Service detail page with Our Services sidebar, fact sheet card and article">
+<figcaption>A service page: the sidebar lists the services and holds the fact sheet card; the article follows with the call to action at the end.</figcaption></figure>
+<div class="tip"><b>Fact sheet.</b> Upload the PDF in the service's Detail Page tab. The card shows the PDF's file name with <b>View</b> (opens a new tab) and <b>Download</b> buttons. Give the PDF a clear file name, for example <code>Alpha Investment Advisory Fact Sheet.pdf</code>.</div>
+<figure><img src="images/studio-service-cta.png" alt="Service document with the Call to Action tab open">
+<figcaption>A service's Call to Action tab: the heading and the button shown at the end of the article.</figcaption></figure>
+
+<h2 id="risk">6. Risk Advisory page</h2>
+<p>Open <b>⚖️ Risk Advisory</b>. The page is at <code>/risk-advisory</code> and is linked from the footer Resources column.</p>
+<table>
+  <tr><th>Tab</th><th>What you manage</th></tr>
+  <tr><td>Introduction</td><td>Eyebrow, heading, lead paragraph and second paragraph.</td></tr>
+  <tr><td>At a Glance</td><td>The shaded band of short statements (title + one line each).</td></tr>
+  <tr><td>Key Risks &amp; Fact Sheet</td><td>The risk cards (numbered automatically 01, 02 …) and the <b>Fact Sheet</b> card: title, description, date label and the <b>PDF</b>. The card only appears once a PDF is uploaded.</td></tr>
+  <tr><td>How We Manage Risk</td><td>Dark band with icon cards and a closing statement. Choose an icon for each item.</td></tr>
+  <tr><td>Before You Invest</td><td>Three numbered steps.</td></tr>
+  <tr><td>Important Information</td><td>The legal small print. Use bold for key phrases.</td></tr>
+</table>
+<figure><img src="images/site-risk.png" alt="Investment Risk Advisory page with banner and introduction">
+<figcaption>The Risk Advisory page header and introduction.</figcaption></figure>
+
+<h2 id="news">7. News &amp; Insights (articles)</h2>
+<p><b>📰 News &amp; Insights</b> sets the page header of the news listing. Articles are under <b>📝 Articles</b>; categories under <b>🏷️ Article Categories</b>; authors under <b>✍️ Authors</b>.</p>
+<h3>Publishing an article</h3>
+<ol class="steps">
+  <li>Open <b>Articles</b> and click <b>+</b> (new).</li>
+  <li><b>Content</b> tab: title, <b>Excerpt / Summary</b>, <b>Cover Image</b> and the <b>Article Body</b>.</li>
+  <li><b>Metadata</b> tab: Category, Published Date, Read Time.</li>
+  <li><b>Settings</b> tab: <b>Is Active?</b> and <b>⭐ Featured Article</b>.</li>
+  <li>Fill the <b>SEO</b> tab, then <b>Publish</b>.</li>
+</ol>
+<p>On the website the excerpt is shown as a highlighted lead-in above the body. The left sidebar automatically lists the three most recent <i>other</i> articles, and the previous/next cards follow the article.</p>
+
+<h2 id="contact">8. Contact page</h2>
+<p>Open <b>📞 Contact Page</b>.</p>
+<table>
+  <tr><th>Tab</th><th>Use</th></tr>
+  <tr><td>Contact Details</td><td>Optional heading and subtext above the address block. Leave both empty to show just the address, phone and e-mail (taken from Site Settings › Global Contact Info).</td></tr>
+  <tr><td>Form Settings</td><td>Form heading, success heading and message, and <b>Default Phone Country</b>.</td></tr>
+</table>
+<p><b>Default Phone Country</b> is the country pre-selected in the phone field when the visitor's country can't be detected (Uganda by default). Visitors can search and change it. Enquiries are e-mailed to the address in Global Contact Info.</p>
+<figure><img src="images/site-contact.png" alt="Contact page with address details and the enquiry form including the phone country selector">
+<figcaption>The Contact page: details on the left, the form on the right with the country-code picker.</figcaption></figure>
+
+<h2 id="careers">9. Careers and job vacancies</h2>
+<p>Two places control Careers: the <b>🎯 Careers Page</b> document (the page's text and buttons) and the <b>🎯 Job Vacancies</b> collection (the individual jobs).</p>
+
+<h3>Posting a job</h3>
+<ol class="steps">
+  <li>Open <b>Job Vacancies</b> and click <b>+</b> (new).</li>
+  <li><b>Job Details</b> tab: Job Title, Slug (click Generate), Department, Location, Employment Type, Date Posted, <b>Closing Date</b> (required), Short Summary and the Full Job Description.</li>
+  <li><b>Application Method</b> tab: choose <b>Email</b> or <b>External Link</b>, and give the address or URL. <i>Show Apply Button</i> can hide it.</li>
+  <li><b>Settings</b> tab: set <b>Status</b> to <b>Open</b>.</li>
+  <li>Click <b>Publish</b>. The job appears on the Careers page.</li>
+</ol>
+<figure><img src="images/studio-job-vacancy.png" alt="A job vacancy in the Studio showing Status options Open, Closed and Draft, with the list showing Live and Closed badges">
+<figcaption>The vacancy list shows a status line under each job ("Live · 11 days left", "Closed"). The Settings tab holds the Status.</figcaption></figure>
+
+<h3>Status, expiry and the website</h3>
+<table>
+  <tr><th>Situation</th><th>On the Careers page</th><th>Where to find it in the Studio</th></tr>
+  <tr><td>Status <b>Open</b>, closing date today or later</td><td>Shown. The card says "Closes Dec 12", or <b>"Closes tomorrow"</b> / <b>"Closing today"</b> in amber when it is that close.</td><td>🟢 Live now (and 🟠 Closing within 7 days)</td></tr>
+  <tr><td>Status Open, closing date <b>passed</b> — <i>Expired</i></td><td>Hidden automatically after the closing day (the closing day counts, Uganda time). Its page says "This position has closed".</td><td>🔴 Expired</td></tr>
+  <tr><td>Status <b>Closed</b> — set by you</td><td>Hidden immediately, whatever the date. Use it when a role is filled early or cancelled.</td><td>⚪ Drafts &amp; closed</td></tr>
+  <tr><td>Status <b>Draft</b></td><td>Hidden. Use while preparing a job.</td><td>⚪ Drafts &amp; closed</td></tr>
+</table>
+<div class="tip"><b>Re-opening a job:</b> change the Closing Date to a future date (if it expired) and make sure Status is Open, then Publish.</div>
+<div class="note">The website uses the date in Uganda (EAT). A visitor who left the page open overnight may see an expired job until they reload.</div>
+
+<h3>When no jobs are open</h3>
+<p>The Careers page automatically shows a "No open roles" message with a <b>Send us your CV</b> e-mail button and a LinkedIn link. Edit them on the <b>Careers Page</b> document (<b>Intro &amp; Settings</b> tab):</p>
+<table>
+  <tr><th>Field</th><th>Use</th></tr>
+  <tr><td>CV Email</td><td>Where "Send us your CV" sends mail (currently careers@alphaeastafrica.com).</td></tr>
+  <tr><td>CV Button Label / LinkedIn Button Label</td><td>The button texts.</td></tr>
+  <tr><td>LinkedIn URL</td><td>Leave empty to use the LinkedIn link from Site Settings.</td></tr>
+  <tr><td>No Vacancies Title / Message</td><td>The wording of the "No open roles" card.</td></tr>
+</table>
+<figure><img src="images/site-careers.png" alt="Careers page showing a job card with the closing label">
+<figcaption>The Careers listing with a live job card and its closing label.</figcaption></figure>
+
+<h2 id="policy">10. Policy pages</h2>
+<p><b>📜 Policy Pages</b> holds Privacy Policy, Terms of Use, Privacy Notice, Cookie Policy, Risk Disclosures, Complaints Procedure, Regulatory Information and Investment Philosophy. Each one has <b>Policy Type</b>, <b>Last Updated Date</b>, the rich-text <b>Content</b>, an optional <b>PDF Document</b> and a <b>Page Visible</b> switch. To change which of these appear in the footer, edit the footer columns in Site Settings.</p>
+
+<h2 id="checklist">11. First-time checklist (do this once)</h2>
+<p>The new design changed a few things that already exist in the Studio. Work through this list once, in the Studio, and tick each item off. Everything here is done by clicking and typing; no commands are needed. After each item click <b>Publish</b>.</p>
+
+<h3>A. Header and footer — <i>Site Settings</i></h3>
+<ol class="steps">
+  <li><b>Account button.</b> Open <b>Site Settings › Navigation › Create Account / Login Button</b>. Check: Button Text "Create Account / Login", Link Type <b>External</b>, URL <code>https://invest.alphaeastafrica.com/</code>, <i>Show Button</i> on.</li>
+  <li><b>Company column.</b> Open <b>Footer › Footer Link Columns › Company</b>.
+    <ul>
+      <li>Delete <b>Our People</b> if it is there (open the ⋯ menu on the row › Remove).</li>
+      <li>Make sure <b>Invest Today</b> is the first link: Link Type <i>Custom Path</i>, Custom Path <code>/invest</code>.</li>
+      <li>The column should read: Invest Today, Investment Philosophy, Corporate Governance.</li>
+    </ul></li>
+  <li><b>Resources column.</b> Open the <b>Risk advisory</b> link: Link Type <i>Custom Path</i>, Custom Path <code>/risk-advisory</code>.</li>
+  <li><b>Helpful Links column.</b> Keep only <b>Privacy Policy</b> and <b>Careers</b>. Remove <b>Terms of Use</b> and <b>Cookie Policy</b>.</li>
+  <li><b>Column order.</b> Drag the columns into the order <b>Company, Resources, Helpful Links</b>.</li>
+  <li><b>Social links.</b> Open <b>Social Media Links</b>. Make sure Facebook, Instagram, LinkedIn, TikTok, YouTube and X are all present with the real profile addresses. Click <b>Add item</b> for any that are missing.</li>
+</ol>
+
+<h3>B. Home page — <i>Regulators &amp; Partners</i> and <i>Our Clients</i></h3>
+<ol class="steps">
+  <li>Open <b>Home Page › Regulators &amp; Partners</b>.</li>
+  <li><b>Our Regulators:</b> set the heading and description and add the <b>Capital Markets Authority</b> logo (up to 5).</li>
+  <li><b>Our Partners:</b> add <b>KCB Bank Uganda</b> and <b>ABSA Bank Uganda</b> logos (up to 5).</li>
+  <li>Open <b>Our Clients</b>, switch on <i>Show Our Clients Section</i> and add the client logos.</li>
+</ol>
+
+<h3>C. Services — one call to action each</h3>
+<p>For every service (<b>Services</b> in the left menu), open it, go to the <b>Call to Action</b> tab and fill in both fields. Use the button settings: Link Type <b>External</b>, URL <code>https://invest.alphaeastafrica.com/</code>, Style <i>primary</i>.</p>
+<table>
+  <tr><th>Service</th><th>Call to Action Heading</th><th>Button Text</th></tr>
+  <tr><td>Separately Managed Accounts</td><td>Ready to open a Separately Managed Account?</td><td>Visit the Client Portal</td></tr>
+  <tr><td>Direct Lending</td><td>Interested in Direct Lending?</td><td>Visit the Client Portal</td></tr>
+  <tr><td>Investment Advisory</td><td>Want an independent view of your portfolio?</td><td>Request a Confidential Portfolio Review (Link Type <i>Internal</i>, URL <code>/contact</code>)</td></tr>
+  <tr><td>Unit Trusts</td><td>Unit Trusts are coming soon</td><td>Visit the Client Portal</td></tr>
+  <tr><td>Pension &amp; Retirement Mandates</td><td>Pension mandates are coming soon</td><td>Visit the Client Portal</td></tr>
+</table>
+<ol class="steps">
+  <li>On the <b>Pension &amp; Retirement Mandates</b> service, change the title so it ends with <b>(Coming Soon)</b> instead of "(Effective 01/01/2027)".</li>
+  <li>Check that each service has its <b>Factsheet PDF</b> uploaded (Detail Page tab).</li>
+  <li><b>Publish each service.</b> A service with an orange dot in the list has unpublished changes.</li>
+</ol>
+
+<h3>D. Risk Advisory page</h3>
+<p>The website already shows the approved wording. Open <b>Risk Advisory</b> and:</p>
+<ol class="steps">
+  <li>Go to <b>Key Risks &amp; Fact Sheet</b> and upload the <b>Fact Sheet PDF</b> (the old Risk Advisory document). The Fact Sheet card appears on the page once the PDF is uploaded.</li>
+  <li>Only edit other fields if you want to change the wording.</li>
+  <li>Publish.</li>
+</ol>
+
+<h3>E. Careers</h3>
+<ol class="steps">
+  <li>Open <b>Job Vacancies › All vacancies</b>. The three sample jobs from the original setup are expired or closed. <b>Delete them</b> (open one › ⋯ menu › Delete) or leave them; they do not show on the website.</li>
+  <li>Open <b>Careers Page › Intro &amp; Settings</b>. Check <b>CV Email</b> is the right address.</li>
+  <li>Post real jobs as described in <a href="#careers">section 9</a>.</li>
+</ol>
+
+<h3>F. Team</h3>
+<ol class="steps">
+  <li>Open <b>Team Members</b>. Check each person has a <b>Photo</b> (some show a grey placeholder icon in the list) and a <b>Bio</b>.</li>
+  <li>People without a bio appear on the website but cannot be opened.</li>
+</ol>
+
+<h3>G. Check the website</h3>
+<p>Open the live website, refresh with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>, and look at: the header button, the footer, the Home logos, a service page, the Risk Advisory page, Careers and Contact.</p>
+
+<div class="tip"><b>Finding unpublished work.</b> In any list, an <b>orange dot</b> on the right of a row means the item has changes that are not published yet; a green dot means published. Publish anything with an orange dot that should be live.</div>
+
+<h2 id="trouble">12. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Check</th></tr>
+  <tr><td>I changed something but the site looks the same.</td><td>Did you click <b>Publish</b>? Drafts never show. Then hard-refresh (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>) and wait a minute.</td></tr>
+  <tr><td>A section has disappeared.</td><td>Check the section's <i>Show …</i> switch and the page's <i>Page is Visible</i> switch.</td></tr>
+  <tr><td>Client logos aren't showing.</td><td>The "Our Clients" section appears only when <i>Show Our Clients Section</i> is on <b>and</b> at least one logo is visible and has an image.</td></tr>
+  <tr><td>A job isn't on the Careers page.</td><td>Status must be <b>Open</b>, the Closing Date today or later, and the vacancy <b>published</b> (not draft only). Look under Expired or Drafts &amp; closed.</td></tr>
+  <tr><td>A team member can't be opened.</td><td>The Bio field is empty. Add a bio and publish.</td></tr>
+  <tr><td>A team member shows in the wrong tab.</td><td>Change <b>Category</b> between Board and Leadership.</td></tr>
+  <tr><td>The fact sheet card is missing.</td><td>Upload the PDF (service: Detail Page tab › Factsheet PDF; Risk Advisory: Key Risks &amp; Fact Sheet tab) and make sure the "Show Factsheet" / "Show Fact Sheet Card" switch is on. Then Publish.</td></tr>
+  <tr><td>The Create Account / Login button is missing.</td><td>Site Settings › Navigation: the button needs a label, a link and <i>Visible</i> on.</td></tr>
+  <tr><td>Contact form enquiries aren't arriving.</td><td>Check the e-mail address in Site Settings › Global Contact Info and look in the spam folder.</td></tr>
+</table>
+
+<h2>Printing this manual</h2>
+<p>To produce a PDF copy, open this page in Chrome and use <b>Print → Save as PDF</b>.</p>
+
+</main>
+</body>
+</html>

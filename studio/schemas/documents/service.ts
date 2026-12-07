@@ -11,6 +11,7 @@ export const service = defineType({
     { name: 'detail', title: 'Detail Page' },
     { name: 'cta', title: 'Call to Action' },
     { name: 'footerCta', title: 'Footer CTA (fallback)' },
+    { name: 'seo', title: 'SEO', default: false },
   ],
   fields: [
     { name: 'isActive', type: 'boolean', title: 'Is Active?', description: 'Turn off to hide from the website.', initialValue: true, group: 'settings' },
@@ -20,6 +21,7 @@ export const service = defineType({
     { name: 'shortDescription', type: 'text', title: 'Card Description', rows: 3, group: 'card' },
     { name: 'icon', type: 'iconPicker', title: 'Icon', group: 'card' },
     { name: 'order', type: 'number', title: 'Display Order', group: 'settings' },
+    { name: 'seo', type: 'seo', group: 'seo' },
 
     // Detail page fields
     { name: 'category', type: 'string', initialValue: 'OUR SERVICES', group: 'detail' },

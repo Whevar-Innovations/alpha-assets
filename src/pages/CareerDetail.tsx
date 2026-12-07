@@ -71,8 +71,9 @@ export const CareerDetail: React.FC = () => {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <SEO
-        title={`${vacancy.title} | Careers at Alpha Asset Managers`}
-        description={vacancy.summary}
+        title={vacancy.seo?.metaTitle ?? `${vacancy.title} | Careers at Alpha Asset Managers`}
+        description={vacancy.seo?.metaDescription ?? vacancy.summary}
+        ogImage={vacancy.seo?.ogImage}
       />
 
       {/* Hero Header */}

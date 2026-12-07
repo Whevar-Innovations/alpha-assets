@@ -57,8 +57,9 @@ const InvestDetailContent = ({ currentId, allServices }: { currentId: string; al
   return (
     <div className="flex flex-col min-h-screen">
       <SEO 
-        title={data.title} 
-        description={seoDescription} 
+        title={data.seo?.metaTitle ?? data.title} 
+        description={data.seo?.metaDescription ?? seoDescription} 
+        ogImage={data.seo?.ogImage ?? data.detailImage}
         preloadImage={imageUrl}
       />
       

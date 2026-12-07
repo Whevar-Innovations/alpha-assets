@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { SEO } from '../components/SEO';
 import { useSanityPage } from '../sanity/hooks/useSanityPage';
 import { POLICY_PAGE_QUERY } from '../sanity/lib/queries';
 import { getPolicyPageDefaults } from '../sanity/defaults/policyPage';
@@ -80,9 +80,11 @@ export const PolicyPage: React.FC = () => {
 
   return (
     <div className="bg-[#fafbfa] min-h-screen pb-20 pt-24 md:pt-32">
-      <Helmet>
-        <title>{title} | Alpha Asset Managers</title>
-      </Helmet>
+      <SEO
+        title={data.seo?.metaTitle ?? title}
+        description={data.seo?.metaDescription ?? `Read the Alpha Asset Managers ${title.toLowerCase()}, covering how we operate, protect client data and meet our regulatory obligations in East Africa.`}
+        ogImage={data.seo?.ogImage}
+      />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Document Header */}

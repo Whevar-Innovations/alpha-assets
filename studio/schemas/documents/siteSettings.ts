@@ -16,8 +16,17 @@ export const siteSettings = defineType({
     { name: 'navigation', title: 'Navigation' },
     { name: 'footer', title: 'Footer' },
     { name: 'branding', title: 'Branding' },
+    { name: 'seo', title: 'Default SEO', default: false },
   ],
   fields: [
+    {
+      name: 'seo',
+      type: 'seo',
+      title: 'Default SEO & Social Share Image',
+      description: 'Fallback title, description and share image used when a page has none of its own.',
+      group: 'seo',
+    },
+
     // Navigation
     { name: 'navItems', type: 'array', of: [{ type: 'navItem' }], title: 'Main Navigation', group: 'navigation' },
     {
