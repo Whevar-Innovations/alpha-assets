@@ -12,11 +12,11 @@ export interface FactSheetCardProps {
 export const FactSheetCard: React.FC<FactSheetCardProps> = ({ fileName, url, label = 'Fact sheet' }) => (
   <div className="bg-brand-faqBg border border-brand-primary rounded-[1.5rem] px-7 py-6">
     <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-brand-primary mb-3">{label}</p>
-    <div className="flex items-start gap-3">
+    <div className="flex items-start gap-3 min-w-0">
       <span className="shrink-0 w-10 h-10 rounded-[10px] bg-white text-brand-primary flex items-center justify-center">
         <FileText size={22} aria-hidden="true" />
       </span>
-      <span className="text-sm font-bold leading-snug text-gray-800 break-words pt-0.5">{fileName}</span>
+      <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-gray-800 [overflow-wrap:anywhere] pt-0.5">{fileName}</span>
     </div>
     <div className="flex gap-2.5 mt-4">
       <a
