@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { createPortal } from "react-dom";
+import React from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { X } from "lucide-react";
 import { FooterCTA } from "../components/UI/FooterCTA";
+import { TeamSection } from "../components/About/TeamSection";
 import { DynamicIcon } from "../components/UI/DynamicIcon";
 import { Button } from "../components/UI/Button";
 import { PortableText } from "../components/UI/PortableText";
@@ -18,7 +17,7 @@ import { ABOUT_QUERY } from "../sanity/lib/queries";
 import { aboutDefaults } from "../sanity/defaults/about";
 import { resolveImage } from "../sanity/lib/image";
 
-import type { AboutPageData, TeamMember } from "../types";
+import type { AboutPageData } from "../types";
 
 export const About: React.FC = () => {
   const navigate = useNavigate();
@@ -26,31 +25,6 @@ export const About: React.FC = () => {
     ABOUT_QUERY,
     aboutDefaults,
   );
-
-  const [activeTab, setActiveTab] = useState<"leadership" | "board">("board");
-  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
-
-  useEffect(() => {
-    if (selectedMember) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [selectedMember]);
-
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (e.key === "Escape") setSelectedMember(null);
-  }, []);
-
-  useEffect(() => {
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [handleKeyDown]);
 
   if (isLoading) {
     return <AboutSkeleton />;
@@ -93,18 +67,7 @@ export const About: React.FC = () => {
   const teamHeading = data.teamHeading ?? aboutDefaults.teamHeading;
   const team = data.teamMembers?.length
     ? data.teamMembers
-    : aboutDefaults.teamMembers;
-
-  const filteredTeam =
-    team?.filter((m: TeamMember) => m.category === activeTab) ?? [];
-
-  const handleMemberClick = (member: TeamMember) => {
-    if (selectedMember?._id === member._id) {
-      setSelectedMember(null);
-    } else {
-      setSelectedMember(member);
-    }
-  };
+    : (aboutDefaults.teamMembers ?? []);
 
   const bgImgUrl = resolveImage(hero?.backgroundImage, bannerBg);
 
@@ -282,91 +245,7 @@ export const About: React.FC = () => {
       )}
 
         {/* Our Team Section */}
-        {teamVisible && (
-          <section id="our-team" className="py-20 bg-brand-faqBg scroll-mt-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-widest text-brand-gray">
-                  {teamSubtitle}
-                </span>
-                <h2 className="text-4xl sm:text-5xl font-medium text-brand-primary leading-tight whitespace-pre-line">
-                  {teamHeading}
-                </h2>
-              </div>
-
-              <div className="flex justify-center mb-10">
-                <div className="flex border-b border-gray-200">
-                  <button
-                    onClick={() => {
-                      setActiveTab("board");
-                      setSelectedMember(null);
-                    }}
-                    aria-selected={activeTab === "board"}
-                    className={`py-3 px-8 text-xs uppercase tracking-wider font-semibold transition-all duration-150 border-b-2 ${
-                      activeTab === "board"
-                        ? "border-brand-dark text-brand-dark"
-                        : "border-transparent text-[#758E87] hover:text-brand-dark"
-                    }`}
-                  >
-                    Board
-                  </button>
-                  <button
-                    onClick={() => {
-                      setActiveTab("leadership");
-                      setSelectedMember(null);
-                    }}
-                    aria-selected={activeTab === "leadership"}
-                    className={`py-3 px-8 text-xs uppercase tracking-wider font-semibold transition-all duration-150 border-b-2 ${
-                      activeTab === "leadership"
-                        ? "border-brand-primary text-brand-primary"
-                        : "border-transparent text-[#758E87] hover:text-brand-dark"
-                    }`}
-                  >
-                    Leadership
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto">
-                {filteredTeam.map((member: TeamMember) => {
-                  const isSelected = selectedMember?._id === member._id;
-                  return (
-                    <button
-                      key={member._id}
-                      onClick={() => {
-                        handleMemberClick(member);
-                      }}
-                      aria-expanded={isSelected}
-                      className={`rounded-2xl flex flex-col overflow-hidden focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 group transition-colors duration-200 ${
-                        isSelected ? "bg-brand-dark" : "bg-brand-primary"
-                      }`}
-                      style={{ aspectRatio: "9/13" }}
-                    >
-                      <div className="flex-1 min-h-0 bg-gray-200 w-full relative">
-                        <SanityImage
-                          image={member.photo}
-                          sizes="(min-width: 768px) 25vw, 50vw"
-                          alt={member.name}
-                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
-                        />
-                      </div>
-                      <div className="px-4 py-4 shrink-0 text-left">
-                        <p className="text-white font-bold text-sm leading-tight">
-                          {member.name}
-                        </p>
-                        <p
-                          className={`text-xs mt-1 font-normal ${isSelected ? "text-brand-green" : "text-[#9DD4C8]"}`}
-                        >
-                          {member.role}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        )}
+        {teamVisible && <TeamSection subtitle={teamSubtitle} heading={teamHeading} members={team} />}
 
         {/* Footer CTA */}
         <FooterCTA 
@@ -376,108 +255,6 @@ export const About: React.FC = () => {
           buttonConfig={data.footerCtaButton} 
         />
       </div>
-
-      {/* Bio Portal */}
-      {selectedMember &&
-        createPortal(
-          <>
-            <div
-              className="fixed inset-0 z-50 bg-black/40 animate-fade-in"
-              onClick={() => {
-                setSelectedMember(null);
-              }}
-              aria-hidden="true"
-            />
-
-            {/* Desktop */}
-            <div
-              role="dialog"
-              className="hidden md:flex fixed inset-0 z-50 items-center justify-center p-6 pointer-events-none"
-            >
-              <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col pointer-events-auto relative animate-modal-in overflow-hidden">
-                <button
-                  onClick={() => {
-                    setSelectedMember(null);
-                  }}
-                  className="absolute top-4 right-5 text-[#758E87] hover:text-brand-dark p-1.5 hover:bg-gray-100 rounded-full transition-all duration-150 z-10"
-                >
-                  <X size={18} />
-                </button>
-                <div className="flex flex-row flex-1 overflow-hidden">
-                  <div className="w-56 shrink-0 px-8 py-10 border-r border-gray-100">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-primary mb-3">
-                      {selectedMember.name}
-                    </p>
-                    <h3 className="text-[13px] font-extrabold text-brand-dark uppercase leading-snug tracking-wide whitespace-pre-line">
-                      {selectedMember.role}
-                    </h3>
-                  </div>
-                  <div className="flex-1 px-8 py-10 pr-14 overflow-y-auto space-y-4">
-                    {selectedMember.bio
-                      .split("\n\n")
-                      .map((paragraph: string, i: number) => (
-                        <p
-                          key={i}
-                          className="text-[13px] leading-relaxed text-[#4a7060] font-light"
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile */}
-            <div
-              role="dialog"
-              className="md:hidden fixed bottom-0 left-0 right-0 z-50 animate-slide-up"
-            >
-              <div
-                className="bg-white rounded-t-3xl shadow-2xl flex flex-col"
-                style={{ maxHeight: "75dvh" }}
-              >
-                <div className="flex justify-center pt-3 pb-1 shrink-0">
-                  <div
-                    className="w-10 h-1 rounded-full bg-gray-200"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="flex items-start justify-between px-6 pt-3 pb-4 border-b border-gray-100 shrink-0">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-primary mb-1">
-                      {selectedMember.name}
-                    </p>
-                    <h3 className="text-[13px] font-extrabold text-brand-dark uppercase leading-snug tracking-wide">
-                      {selectedMember.role}
-                    </h3>
-                  </div>
-                  <button
-                    onClick={() => {
-                      setSelectedMember(null);
-                    }}
-                    className="text-[#758E87] hover:text-brand-dark p-1.5 hover:bg-gray-100 rounded-full transition-all duration-150 shrink-0 ml-4 mt-0.5"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-                <div className="overflow-y-auto px-6 py-5 space-y-4">
-                  {selectedMember.bio
-                    .split("\n\n")
-                    .map((paragraph: string, i: number) => (
-                      <p
-                        key={i}
-                        className="text-[13px] leading-relaxed text-[#4a7060] font-light"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                </div>
-              </div>
-            </div>
-          </>,
-          document.body,
-        )}
     </>
   );
 };

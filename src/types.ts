@@ -72,7 +72,7 @@ export interface TeamMember {
   name: string;
   role: string;
   category: 'leadership' | 'board';
-  bio: string;
+  bio?: string;
   photo?: SanityImage;
   order?: number;
 }
