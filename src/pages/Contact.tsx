@@ -18,7 +18,7 @@ import { resolveImage } from '../sanity/lib/image';
 import { submitFormData } from '../utils/formSubmission';
 
 const FIELD_CLASS =
-  'w-full h-[50px] px-4 bg-white border-[1.5px] border-[#5f7f79] rounded-lg text-base font-normal text-brand-dark placeholder:text-[#66706e] placeholder:font-light transition-[border-color,box-shadow] duration-150 hover:border-brand-primary focus:outline-none focus:border-brand-primary focus:shadow-[0_0_0_4px_rgba(176,222,150,0.75)] [&:user-invalid]:border-[#b42318] [&:user-invalid]:shadow-[0_0_0_3px_rgba(180,35,24,0.15)] disabled:opacity-60 disabled:cursor-not-allowed';
+  'w-full h-[50px] px-4 py-0 bg-white border-[1.5px] border-[#5f7f79] rounded-lg text-[16px] leading-6 font-normal text-brand-dark placeholder:text-[#66706e] placeholder:font-light transition-[border-color,box-shadow] duration-150 hover:border-brand-primary focus:outline-none focus:border-brand-primary focus:shadow-[0_0_0_4px_rgba(176,222,150,0.75)] [&:user-invalid]:border-[#b42318] [&:user-invalid]:shadow-[0_0_0_3px_rgba(180,35,24,0.15)] disabled:opacity-60 disabled:cursor-not-allowed';
 
 const LABEL_CLASS = 'block text-xs font-bold uppercase tracking-[0.08em] text-brand-dark';
 
@@ -173,6 +173,7 @@ export const Contact: React.FC = () => {
             {contactVisible && (
               <div className="lg:col-span-5 space-y-10">
                 
+                {(Boolean(pageData.contactHeading) || Boolean(pageData.contactSubtext)) && (
                 <div className="space-y-6">
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-dark leading-tight whitespace-pre-line">
                     {pageData.contactHeading}
@@ -181,6 +182,7 @@ export const Contact: React.FC = () => {
                     {pageData.contactSubtext}
                   </p>
                 </div>
+                )}
 
                 {/* Contacts info list */}
                 <div className="space-y-6">
@@ -433,7 +435,7 @@ export const Contact: React.FC = () => {
                           disabled={isSubmitting}
                           value={formData.message}
                           onChange={handleChange}
-                          className={`${FIELD_CLASS} !h-auto min-h-[140px] py-3.5 leading-normal resize-y`}
+                          className={`${FIELD_CLASS} !h-auto min-h-[140px] !py-3.5 !leading-normal resize-y`}
                           placeholder="Write your message here..."
                         />
                       </div>

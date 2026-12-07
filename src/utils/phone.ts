@@ -13,27 +13,27 @@ const TIMEZONE_COUNTRY: Readonly<Record<string, string>> = {
 };
 
 /**
- * Best-effort country guess without any network call: the region of the browser
- * language (e.g. "en-KE"), then the time zone, then the supplied fallback.
+ * Best-effort country guess without any network call: the time zone, then a non-US
+ * browser language region (e.g. "en-KE"), then the supplied fallback.
  */
 export const detectCountryIso = (fallbackIso: string): string => {
-  if (typeof navigator !== 'undefined') {
-    const languages = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
-    for (const lang of languages) {
-      const region = lang.split('-')[1]?.toUpperCase();
-      if (region && findCountry(region)) {
-        return region;
-      }
-    }
-  }
+  // Time zone first: browser language is often en-US even for visitors in East Africa.
   try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const fromZone = TIMEZONE_COUNTRY[tz];
+    const fromZone = TIMEZONE_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone];
     if (fromZone) {
       return fromZone;
     }
   } catch {
-    // Intl unavailable: use the fallback.
+    // Intl unavailable: fall through to the language region.
+  }
+  if (typeof navigator !== 'undefined') {
+    const languages = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
+    for (const lang of languages) {
+      const region = lang.split('-')[1]?.toUpperCase();
+      if (region && findCountry(region) && region !== 'US') {
+        return region;
+      }
+    }
   }
   return fallbackIso;
 };
