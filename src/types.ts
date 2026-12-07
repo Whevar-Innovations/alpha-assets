@@ -55,6 +55,7 @@ export interface ServiceItem extends FooterCTAData {
   icon?: { name?: string };
   category?: string;
   description?: unknown;
+  seo?: SEOData;
   detailImage?: SanityImage;
   featuresVisible?: boolean;
   bulletsTitle?: string;
@@ -98,6 +99,7 @@ export interface ArticleItem {
   body?: unknown[];
   isFeatured?: boolean;
   author?: { name: string; role?: string; photo?: SanityImage; bio?: string };
+  seo?: SEOData;
 }
 
 export interface PartnerLogoItem {
@@ -271,6 +273,7 @@ export interface PolicyPageData {
   pageVisible?: boolean;
   policyType?: string;
   lastUpdated?: string;
+  seo?: SEOData;
   pdfDocument?: { asset?: { url?: string } };
   content?: unknown[];
 }
