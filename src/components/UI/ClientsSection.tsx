@@ -29,7 +29,7 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({ heading, clients
           {visibleClients.map((client, idx) => (
             <li
               key={`${client.name}-${String(idx)}`}
-              className="flex items-center justify-center h-[88px] md:h-[104px] rounded-xl border border-[#dbe7e5] bg-white px-4"
+              className="flex items-center justify-center h-[88px] md:h-[104px] px-4"
             >
               <PartnerLogoNode partner={client} imageClassName="max-h-12 md:max-h-14 w-auto max-w-full object-contain" />
             </li>
