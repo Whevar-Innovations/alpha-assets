@@ -75,8 +75,16 @@ function planPatch(doc) {
       const links = Array.isArray(col.links) ? [...col.links] : [];
       let next = links;
 
-      if (col.title === 'Company' && !links.some((l) => norm(l.label) === 'invest today')) {
-        next = [customLink('Invest Today', '/invest'), ...links];
+      if (col.title === 'Company') {
+        const kept = links.filter((l) => norm(l.label) !== 'our people');
+        if (kept.length !== links.length) {
+          notes.push('Company: removed "Our People" (not in the design)');
+          changed = true;
+        }
+        next = kept;
+      }
+      if (col.title === 'Company' && !next.some((l) => norm(l.label) === 'invest today')) {
+        next = [customLink('Invest Today', '/invest'), ...next];
         notes.push('Company += Invest Today');
         changed = true;
       }
@@ -100,7 +108,18 @@ function planPatch(doc) {
       }
       return { ...col, links: next };
     });
-    if (changed) set.footerContent = columns;
+    // Design order: Company, Resources, Helpful Links (unknown columns keep their place at the end).
+    const ORDER = ['company', 'resources', 'helpful links'];
+    const rank = (c) => {
+      const i = ORDER.indexOf(norm(c.title ?? ''));
+      return i === -1 ? ORDER.length : i;
+    };
+    const sorted = [...columns].sort((a, b) => rank(a) - rank(b));
+    if (sorted.some((c, i) => c !== columns[i])) {
+      notes.push('footerContent: columns reordered to Company, Resources, Helpful Links');
+      changed = true;
+    }
+    if (changed) set.footerContent = sorted;
   } else {
     notes.push('footerContent not set in the CMS: the site uses the built-in defaults (already match the design)');
   }
