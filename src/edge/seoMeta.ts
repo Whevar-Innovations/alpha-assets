@@ -112,8 +112,8 @@ const ogImageUrl = (url: string): string =>
 const finalTitle = (title: string): string =>
   title.toLowerCase().includes(SITE_NAME.toLowerCase()) ? title : `${title} | ${SITE_NAME}`;
 
-const finalDescription = (text: string): string =>
-  text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, '')}…` : text;
+const clip = (text: string, max: number): string =>
+  text.length > max ? `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…` : text;
 
 export const escapeAttr = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -138,7 +138,7 @@ const upsertCanonical = (html: string, href: string): string => {
 
 export const injectMeta = (
   html: string,
-  meta: { title: string; description: string; image: string; url: string; type: string; publishedAt?: string },
+  meta: { title: string; description: string; ogDescription: string; image: string; url: string; type: string; publishedAt?: string },
 ): string => {
   let out = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeText(meta.title)}</title>`);
   out = upsertCanonical(out, meta.url);
@@ -146,10 +146,10 @@ export const injectMeta = (
   out = upsertMeta(out, 'property', 'og:type', meta.type);
   out = upsertMeta(out, 'property', 'og:url', meta.url);
   out = upsertMeta(out, 'property', 'og:title', meta.title);
-  out = upsertMeta(out, 'property', 'og:description', meta.description);
+  out = upsertMeta(out, 'property', 'og:description', meta.ogDescription);
   out = upsertMeta(out, 'property', 'og:image', meta.image);
   out = upsertMeta(out, 'name', 'twitter:title', meta.title);
-  out = upsertMeta(out, 'name', 'twitter:description', meta.description);
+  out = upsertMeta(out, 'name', 'twitter:description', meta.ogDescription);
   out = upsertMeta(out, 'name', 'twitter:image', meta.image);
   if (meta.publishedAt) out = upsertMeta(out, 'property', 'article:published_time', meta.publishedAt);
   return out;
@@ -191,9 +191,11 @@ export const handleSeoMeta = async (request: Request, context: EdgeContext): Pro
   headers.delete('content-length');
   headers.delete('content-encoding');
 
+  const fullDescription = description ?? 'Institutional investment management for East Africa.';
   const body = injectMeta(html, {
     title: finalTitle(title ?? SITE_NAME),
-    description: finalDescription(description ?? 'Institutional investment management for East Africa.'),
+    description: clip(fullDescription, 160),
+    ogDescription: clip(fullDescription, 125),
     image: image ? ogImageUrl(image) : DEFAULT_IMAGE,
     url: `${SITE_URL}${path}`,
     type: route.type,

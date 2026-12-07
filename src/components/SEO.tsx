@@ -37,7 +37,10 @@ export const SEO: React.FC<SEOProps> = ({
       ? cleanTitle
       : `${cleanTitle} | ${SITE_NAME}`;
   const rawDesc = (description?.trim() ? description.trim() : DEFAULT_DESCRIPTION);
-  const desc = rawDesc.length > 160 ? `${rawDesc.slice(0, 157).replace(/\s+\S*$/, '')}…` : rawDesc;
+  const clip = (text: string, max: number): string =>
+    text.length > max ? `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…` : text;
+  const desc = clip(rawDesc, 160);
+  const ogDesc = clip(rawDesc, 125);
   const path = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
   const canonical = `${SITE_URL}${path}`;
   const imageUrl = toAbsolute(resolveOgImage(ogImage) ?? DEFAULT_OG_IMAGE_PATH);
@@ -53,14 +56,14 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:type" content={type} />
       <meta property="og:url" content={canonical} />
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={desc} />
+      <meta property="og:description" content={ogDesc} />
       <meta property="og:image" content={imageUrl} />
       {isDefaultImage && <meta property="og:image:width" content="1200" />}
       {isDefaultImage && <meta property="og:image:height" content="630" />}
       {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={desc} />
+      <meta name="twitter:description" content={ogDesc} />
       <meta name="twitter:image" content={imageUrl} />
       {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
       {preloadImage && <link rel="preload" as="image" href={preloadImage} />}

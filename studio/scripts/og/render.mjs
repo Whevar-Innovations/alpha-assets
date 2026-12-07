@@ -34,17 +34,18 @@ body{width:1200px;height:630px;overflow:hidden;font-family:B,sans-serif;color:#f
   background:url('${c.image ? url(`${images}/${c.image}`) : ''}') center/cover;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%);
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%)}
-.logo{position:absolute;left:72px;top:60px;height:64px}
-.copy{position:absolute;left:72px;top:176px;width:640px}
+.logo{position:absolute;left:72px;top:40px;height:54px}
+.copy{position:absolute;left:72px;top:124px;width:640px}
 .kicker{color:#b0de96;font-weight:700;font-size:22px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px}
 h1{font-weight:700;font-size:${c.headline.length > 40 ? 52 : 60}px;line-height:1.1;letter-spacing:-.01em}
 .sub{margin-top:24px;font-size:26px;line-height:1.35;color:rgba(255,255,255,.82);font-weight:400}
-.foot{position:absolute;left:72px;bottom:52px;font-size:22px;font-weight:500;color:#b0de96;letter-spacing:.04em}
+.cta{display:inline-block;margin-top:30px;background:#b0de96;color:#002e2e;padding:13px 30px;border-radius:999px;font-weight:700;font-size:24px;letter-spacing:.06em;text-transform:uppercase}
+.foot{position:absolute;left:72px;bottom:46px;font-size:22px;font-weight:500;color:#b0de96;letter-spacing:.04em}
 .bar{position:absolute;left:0;bottom:0;width:1200px;height:8px;background:#b0de96}
 </style></head><body>
 ${c.image ? '<div class="photo"></div>' : ''}
 <img class="logo" src="${url(`${logos}/white.png`)}" alt="">
-<div class="copy"><div class="kicker">${esc(c.kicker)}</div><h1>${esc(c.headline)}</h1>${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}</div>
+<div class="copy"><div class="kicker">${esc(c.kicker)}</div><h1>${esc(c.headline)}</h1>${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}<div class="cta">${esc(c.cta)} &rarr;</div></div>
 <div class="foot">${SITE_URL.replace('https://', '')}</div><div class="bar"></div>
 </body></html>`;
 

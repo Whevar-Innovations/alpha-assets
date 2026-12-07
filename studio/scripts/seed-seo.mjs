@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { SEO_ENTRIES, validate } from './seo-content.mjs';
 
 const apply = process.argv.includes('--apply');
+// Re-uploads OG cards that Alpha's seed script created earlier (filename alpha-og-*). Editor-chosen images are never replaced.
+const replaceOwnOg = process.argv.includes('--replace-og');
 const here = dirname(fileURLToPath(import.meta.url));
 const ogDir = resolve(here, 'og/out');
 
@@ -59,7 +61,7 @@ async function findDocs(match) {
     ? `_id in [$id, "drafts." + $id]`
     : `_type == $type && (${match.field} == $value || _id in path("drafts.**") && ${match.field} == $value)`;
   return client.fetch(
-    `*[${filter}${match.id ? '' : ''}]{_id, _type, "t": seo.metaTitle, "d": seo.metaDescription, "i": seo.ogImage.asset._ref}`,
+    `*[${filter}${match.id ? '' : ''}]{_id, _type, "t": seo.metaTitle, "d": seo.metaDescription, "i": seo.ogImage.asset._ref, "iname": seo.ogImage.asset->originalFilename}`,
     { id: match.id, type: match.type, value: match.value },
   );
 }
@@ -77,7 +79,8 @@ for (const entry of SEO_ENTRIES) {
     const set = {};
     if (isEmpty(doc.t)) set['seo.metaTitle'] = entry.title;
     if (isEmpty(doc.d)) set['seo.metaDescription'] = entry.description;
-    const needsImage = Boolean(entry.og) && !doc.i;
+    const ownImage = typeof doc.iname === 'string' && doc.iname.startsWith('alpha-og-');
+    const needsImage = Boolean(entry.og) && (!doc.i || (replaceOwnOg && ownImage));
     const fields = [...Object.keys(set).map((k) => k.replace('seo.', '')), ...(needsImage ? ['ogImage'] : [])];
     if (fields.length === 0) {
       console.log(`KEEP  ${entry.key.padEnd(30)} ${doc._id}  (already filled)`);

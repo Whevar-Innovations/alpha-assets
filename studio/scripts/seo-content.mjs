@@ -9,79 +9,91 @@
 
 export const SITE_URL = 'https://alphaeastafrica.com';
 
-/** @typedef {{ kicker: string, headline: string, sub?: string, image?: string }} OgCard */
+/** @typedef {{ kicker: string, headline: string, cta: string, sub?: string, image?: string }} OgCard */
 /** @typedef {{ key: string, match: { id?: string, type: string, field?: string, value?: string }, title: string, description: string, og: string }} SeoEntry */
 
 /** OG cards, keyed by name. `image` is a file in src/assets/images. */
 export const OG_CARDS = {
   home: {
     kicker: 'Alpha Asset Managers',
+    cta: 'Speak to an Advisor',
     headline: 'Institutional investment management, built for East Africa',
     sub: 'Transparent, risk-controlled portfolios for institutions, family offices and private clients.',
     image: 'hero_slide_2.jpg',
   },
   about: {
     kicker: 'About Us',
+    cta: 'Meet Alpha',
     headline: 'Disciplined investing. Independent custody.',
     sub: 'A licensed fund manager regulated by Uganda’s Capital Markets Authority.',
     image: 'about_woman.jpg',
   },
   invest: {
     kicker: 'Invest',
+    cta: 'Explore Strategies',
     headline: 'Strategies for every kind of investor',
     sub: 'Managed accounts, direct lending, advisory, unit trusts and pension mandates.',
     image: 'invest_tablet.jpg',
   },
   news: {
     kicker: 'News & Insights',
+    cta: 'Read the Insights',
     headline: 'Market views from our investment team',
     sub: 'Uganda bonds, the shilling, pensions and portfolio strategy.',
     image: 'about_chart.jpg',
   },
   contact: {
     kicker: 'Contact Us',
+    cta: 'Speak to an Advisor',
     headline: 'Speak to an Alpha advisor',
     sub: 'Regency Plaza, 30 Lugogo Bypass, Kampala',
     image: 'hero_person_laptop.jpg',
   },
   careers: {
     kicker: 'Careers',
+    cta: 'View Open Roles',
     headline: 'Shape the future of East African investing',
     sub: 'Join our team in Kampala.',
     image: 'hero_man.jpg',
   },
   legal: {
     kicker: 'Legal & Compliance',
+    cta: 'Read More',
     headline: 'Policies and disclosures',
     sub: 'How Alpha Asset Managers protects your data and your investments.',
     image: 'banner_bg.jpg',
   },
   'svc-sma': {
     kicker: 'Invest',
+    cta: 'Learn More',
     headline: 'Separately Managed Accounts',
     sub: 'A portfolio managed to your own mandate.',
     image: 'invest_tablet.jpg',
   },
   'svc-pension': {
     kicker: 'Invest',
+    cta: 'Learn More',
     headline: 'Pension & Retirement Mandates',
     sub: 'Specialist management for long-horizon institutional capital.',
     image: 'about_chart.jpg',
   },
   'svc-lending': {
     kicker: 'Invest',
+    cta: 'Learn More',
     headline: 'Direct Lending',
     sub: 'Structured private credit for East African SMEs.',
     image: 'hero_slide_3.jpg',
   },
   'svc-unit-trusts': {
     kicker: 'Invest',
+    cta: 'Learn More',
     headline: 'Unit Trusts',
     sub: 'An accessible entry into professionally managed portfolios.',
     image: 'hero_person_laptop.jpg',
   },
   'svc-advisory': {
     kicker: 'Invest',
+    cta: 'Speak to an Advisor',
     headline: 'Investment Advisory',
     sub: 'Alpha advises. You decide.',
     image: 'about_woman.jpg',
