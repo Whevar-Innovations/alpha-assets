@@ -13,7 +13,7 @@ const TABS: { id: TeamTab; label: string }[] = [
 
 const DESKTOP_QUERY = '(min-width: 768px)';
 
-/** 4 columns from the `md` breakpoint up, 2 below. Matches the grid classes below. */
+/** 4 columns from the `md` breakpoint up, 1 below. Matches the grid classes below. */
 function useColumnCount(): number {
   const subscribe = useCallback((onChange: () => void) => {
     const mql = window.matchMedia(DESKTOP_QUERY);
@@ -25,7 +25,7 @@ function useColumnCount(): number {
     () => window.matchMedia(DESKTOP_QUERY).matches,
     () => true
   );
-  return isDesktop ? 4 : 2;
+  return isDesktop ? 4 : 1;
 }
 
 const splitBio = (bio: string): string[] =>
@@ -178,7 +178,7 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, isOpen, panelId, onTogg
       <span className="flex-1 min-h-0 bg-gray-200 w-full relative block overflow-hidden">
         <SanityImage
           image={member.photo}
-          sizes="(min-width: 768px) 25vw, 50vw"
+          sizes="(min-width: 768px) 25vw, 100vw"
           alt={member.name}
           className="w-full h-full object-cover object-top transition-transform duration-[400ms] group-hover:scale-[1.03]"
         />
@@ -324,7 +324,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ subtitle, heading, mem
             id={`${baseId}-group-${activeTab}`}
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-${activeTab}`}
-            className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5"
+            className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5"
           >
             {visibleMembers.map((member, index) => (
               <React.Fragment key={member._id}>
