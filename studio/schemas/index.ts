@@ -25,6 +25,7 @@ import { faqItem } from './objects/faqItem'
 import { featureItem } from './objects/featureItem'
 import { coreValueItem } from './objects/coreValueItem'
 import { partnerLogo } from './objects/partnerLogo'
+import { logoGroup } from './objects/logoGroup'
 import { socialLink } from './objects/socialLink'
 import { navItem } from './objects/navItem'
 import { contactInfo } from './objects/contactInfo'
@@ -46,6 +47,7 @@ export const schemaTypes = [
   featureItem,
   coreValueItem,
   partnerLogo,
+  logoGroup,
   socialLink,
   navItem,
   contactInfo,

@@ -125,29 +125,40 @@ export const homeDefaults: HomePageData = {
     },
   ],
   partnersVisible: true,
-  partnersSubtitle: 'REGULATION & AFFILIATIONS',
-  partnersHeading: 'Licensed and Regulated by the\nCapital Markets Authority of Uganda.',
-  partnersSubtext: '',
-  partnerLogos: [
-    {
-      name: 'Capital Markets Authority (CMA)',
-      logo: { url: cmaLogo, alt: 'Capital Markets Authority Uganda Logo' },
-      url: 'https://cmauganda.co.ug',
-      isVisible: true,
-    },
-    {
-      name: 'KCB Bank',
-      logo: { url: kcbLogo, alt: 'KCB Bank Uganda Logo' },
-      url: 'https://ug.kcbgroup.com',
-      isVisible: true,
-    },
-    {
-      name: 'Absa Bank',
-      logo: { url: absaLogo, alt: 'Absa Bank Uganda Logo' },
-      url: 'https://www.absa.africa/uganda/',
-      isVisible: true,
-    },
-  ],
+  regulatorsGroup: {
+    heading: 'Our Regulators',
+    description: 'Licensed and regulated by the Capital Markets Authority of Uganda.',
+    logos: [
+      {
+        name: 'Capital Markets Authority (CMA)',
+        logo: { url: cmaLogo, alt: 'Capital Markets Authority logo' },
+        url: 'https://cmauganda.co.ug/',
+        isVisible: true,
+      },
+    ],
+  },
+  partnersGroup: {
+    heading: 'Our Partners',
+    description:
+      'Client assets are held in independent custody by KCB Bank Uganda and ABSA Bank Uganda, trusted and regulated banking institutions.',
+    logos: [
+      {
+        name: 'KCB Bank',
+        logo: { url: kcbLogo, alt: 'KCB Bank logo' },
+        url: 'https://ug.kcbgroup.com/',
+        isVisible: true,
+      },
+      {
+        name: 'Absa Bank',
+        logo: { url: absaLogo, alt: 'ABSA Bank logo' },
+        url: 'https://www.absa.africa/',
+        isVisible: true,
+      },
+    ],
+  },
+  clientsVisible: true,
+  clientsHeading: 'Our Clients',
+  clientLogos: [],
   faqVisible: true,
   faqHeading: 'Frequently Asked Questions',
   faqSubtext: 'Got questions? Here are some quick answers to help you get the most out of Alpha Asset Managers.',

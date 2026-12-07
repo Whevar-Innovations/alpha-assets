@@ -1,4 +1,6 @@
-export const HOME_QUERY = `*[_type == "homePage" && _id == "homePage"][0]{
+const PARTNER_LOGO_PROJECTION = `name, logo{ image{ asset->{url, metadata} }, alt, url }, url, isVisible`;
+
+export const HOME_QUERY =`*[_type == "homePage" && _id == "homePage"][0]{
   pageVisible, seo, heroVisible,
   heroSlides[]{
     heading, highlightText, subtext,
@@ -18,8 +20,11 @@ export const HOME_QUERY = `*[_type == "homePage" && _id == "homePage"][0]{
   servicesVisible, servicesHeading, servicesSubtext,
   servicesList[@->isActive == true]->{ _id, title, slug, shortDescription, icon, order },
   howWeWorkVisible, howWeWorkSubtitle, howWeWorkHeading, howWeWorkItems[],
-  partnersVisible, partnersSubtitle, partnersHeading, partnersSubtext,
-  partnerLogos[]{ name, logo{ image{ asset->{url, metadata} }, alt, url }, url, isVisible },
+  partnersVisible,
+  regulatorsGroup{ heading, description, logos[]{ ${PARTNER_LOGO_PROJECTION} } },
+  partnersGroup{ heading, description, logos[]{ ${PARTNER_LOGO_PROJECTION} } },
+  clientsVisible, clientsHeading,
+  clientLogos[]{ ${PARTNER_LOGO_PROJECTION} },
   faqVisible, faqHeading, faqSubtext, faqItems[],
   footerCtaVisible, footerCtaText, footerCtaBoldText, footerCtaButton
 }`;

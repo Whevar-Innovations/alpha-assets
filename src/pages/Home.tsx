@@ -12,6 +12,7 @@ import { SEO } from '../components/SEO';
 import { HeroCarousel } from '../components/UI/HeroCarousel';
 import { VideoFeatureSection } from '../components/UI/VideoFeatureSection';
 import { AffiliationsSection } from '../components/UI/AffiliationsSection';
+import { ClientsSection } from '../components/UI/ClientsSection';
 
 import { useSanityPage } from '../sanity/hooks/useSanityPage';
 import { HOME_QUERY } from '../sanity/lib/queries';
@@ -54,10 +55,11 @@ export const Home: React.FC = () => {
   const howWeWorkItems = data.howWeWorkItems?.length ? data.howWeWorkItems : homeDefaults.howWeWorkItems;
   
   const partnersVisible = data.partnersVisible ?? homeDefaults.partnersVisible ?? true;
-  const partnersSubtitle = data.partnersSubtitle?.trim() ? data.partnersSubtitle : homeDefaults.partnersSubtitle;
-  const partnersHeading = data.partnersHeading?.trim() ? data.partnersHeading : homeDefaults.partnersHeading;
-  const partnersSubtext = data.partnersSubtext?.trim() ? data.partnersSubtext : homeDefaults.partnersSubtext;
-  const partnerLogos = data.partnerLogos?.length ? data.partnerLogos : (homeDefaults.partnerLogos ?? []);
+  const regulatorsGroup = data.regulatorsGroup ?? homeDefaults.regulatorsGroup;
+  const partnersGroup = data.partnersGroup ?? homeDefaults.partnersGroup;
+  const clientsVisible = data.clientsVisible ?? homeDefaults.clientsVisible ?? true;
+  const clientsHeading = data.clientsHeading?.trim() ? data.clientsHeading : homeDefaults.clientsHeading;
+  const clientLogos = data.clientLogos ?? homeDefaults.clientLogos ?? [];
   
   const faqVisible = data.faqVisible ?? true;
   const faqHeading = data.faqHeading ?? homeDefaults.faqHeading;
@@ -164,15 +166,13 @@ export const Home: React.FC = () => {
         </div>
       )}
 
-      {/* Affiliations & Partners */}
+      {/* Regulators & Partners */}
       {partnersVisible && (
-        <AffiliationsSection
-          subtitle={partnersSubtitle}
-          heading={partnersHeading}
-          subtext={partnersSubtext}
-          partners={partnerLogos}
-        />
+        <AffiliationsSection regulators={regulatorsGroup} partners={partnersGroup} />
       )}
+
+      {/* Our Clients (hidden until logos are added) */}
+      {clientsVisible && <ClientsSection heading={clientsHeading} clients={clientLogos} />}
 
       {/* FAQ Section */}
       {faqVisible && (

@@ -105,6 +105,12 @@ export interface PartnerLogoItem {
   isVisible?: boolean;
 }
 
+export interface LogoGroupData {
+  heading?: string;
+  description?: string;
+  logos?: PartnerLogoItem[];
+}
+
 export interface FooterCTAData {
   footerCtaVisible?: boolean;
   footerCtaText?: string;
@@ -129,6 +135,11 @@ export interface HomePageData extends FooterCTAData {
   howWeWorkHeading?: string;
   howWeWorkItems?: { title: string; description: string; icon?: { name?: string }; isVisible?: boolean }[];
   partnersVisible?: boolean;
+  regulatorsGroup?: LogoGroupData;
+  partnersGroup?: LogoGroupData;
+  clientsVisible?: boolean;
+  clientsHeading?: string;
+  clientLogos?: PartnerLogoItem[];
   partnersSubtitle?: string;
   partnersHeading?: string;
   partnersSubtext?: string;
