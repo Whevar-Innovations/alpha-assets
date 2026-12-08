@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Briefcase, MapPin, Clock, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '../components/UI/Button';
-import { FooterCTA } from '../components/UI/FooterCTA';
 import { SEO } from '../components/SEO';
 import bannerBg from '../assets/images/banner_bg.jpg';
 
@@ -280,14 +279,6 @@ export const Careers: React.FC = () => {
           )}
         </div>
       </section>
-
-      {/* Footer CTA */}
-      {/*<FooterCTA 
-        isVisible={pageData.footerCtaVisible}
-        text={pageData.footerCtaText} 
-        boldText={pageData.footerCtaBoldText} 
-        buttonConfig={pageData.footerCtaButton} 
-      />*/}
     </div>
   );
 };
