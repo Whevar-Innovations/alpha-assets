@@ -282,12 +282,12 @@ export const Careers: React.FC = () => {
       </section>
 
       {/* Footer CTA */}
-      <FooterCTA 
+      {/*<FooterCTA 
         isVisible={pageData.footerCtaVisible}
         text={pageData.footerCtaText} 
         boldText={pageData.footerCtaBoldText} 
         buttonConfig={pageData.footerCtaButton} 
-      />
+      />*/}
     </div>
   );
 };
